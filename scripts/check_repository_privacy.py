@@ -150,16 +150,21 @@ class IgnorePolicy:
             if not key.startswith("GIT_")
         }
         self.environment.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull})
-        self._run("init", "--quiet")
-        (self.root / ".git/info/exclude").write_bytes(excludes)
+        # Git clients can ship without templates. Create the policy file even
+        # when the evaluator was initialised with no template directory.
+        self._run("init", "--quiet", "--template=")
+        exclude_file = self.root / ".git/info/exclude"
+        exclude_file.parent.mkdir(parents=True, exist_ok=True)
+        exclude_file.write_bytes(excludes)
 
-    def _run(self, *args: str, data: bytes | None = None) -> bytes:
+    def _run(self, *args: str, data: bytes | None = None,
+             allowed: tuple[int, ...] = (0,)) -> bytes:
         result = subprocess.run(
             ["git", "-C", str(self.root), "-c", "core.excludesFile=" + os.devnull, *args],
             input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             env=self.environment, check=False,
         )
-        if result.returncode not in (0, 1):
+        if result.returncode not in allowed:
             raise PrivacyError(PrivacyErrorReason.GIT_FAILED)
         return result.stdout
 
@@ -167,7 +172,7 @@ class IgnorePolicy:
         if not paths:
             return set()
         raw = self._run("check-ignore", "--no-index", "-z", "--stdin",
-                        data=b"\0".join(paths) + b"\0")
+                        data=b"\0".join(paths) + b"\0", allowed=(0, 1))
         return {path for path in raw.split(b"\0") if path}
 
     def close(self) -> None:

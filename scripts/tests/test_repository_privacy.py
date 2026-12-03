@@ -203,6 +203,30 @@ class RepositoryPrivacyTests(unittest.TestCase):
         self.assertNotIn(b".local/notes.txt", result.stderr)
         self.assertTrue((self.root / ".local/notes.txt").exists())
 
+    def test_pre_push_works_with_git_without_templates(self) -> None:
+        self.install_hooks()
+        templates = self.root / "empty-templates"
+        templates.mkdir()
+        git_executable = shutil.which("git", path=self.environment.get("PATH"))
+        if git_executable is None:
+            self.fail("Git is required for the pre-push test")
+        self.write("bin/git", '#!/bin/sh\n'
+                   'export GIT_TEMPLATE_DIR="$PRIVACY_TEST_TEMPLATES"\n'
+                   'exec "$PRIVACY_TEST_GIT" "$@"\n')
+        (self.root / "bin/git").chmod(0o755)
+        environment = self.environment | {
+            "PATH": str(self.root / "bin") + os.pathsep + self.environment.get("PATH", ""),
+            "PRIVACY_TEST_GIT": git_executable,
+            "PRIVACY_TEST_TEMPLATES": str(templates),
+        }
+        oid = self.run_git("rev-parse", "HEAD").stdout.decode().strip()
+        update = f"refs/heads/main {oid} refs/heads/main {'0' * 40}\n".encode()
+        result = subprocess.run(
+            [str(self.root / ".githooks/pre-push"), "origin", "unused"],
+            input=update, cwd=self.root, env=environment, capture_output=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_installed_pre_push_rejects_dirty_ancestor(self) -> None:
         self.install_hooks()
         self.write(".local/notes.txt")
