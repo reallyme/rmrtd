@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "rmrtd-proto-codec"
+version.workspace = true
+description = "Validated Protobuf conversion and issuance verification for passport evidence."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+publish.workspace = true
+license.workspace = true
+include = [
+  "/Cargo.toml",
+  "/src/**/*.rs",
+  "!/src/**/tests/**",
+  "!/src/**/test_*.rs",
+  "/LICENSE-APACHE",
+  "/LICENSE-MIT",
+  "/NOTICE",
+]
+
+[dependencies]
+buffa = { package = "reallyme-buffa", version = "=0.1.3" }
+time.workspace = true
+codec-proto = { package = "reallyme-codec-proto", version = "0.4.7", features = ["generated"] }
+rmrtd-core = { version = "0.1.0", path = "../core" }
+rmrtd-proto = { version = "0.1.0", path = "../proto" }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+zeroize = "1.9.1"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+hex = "0.4"
+pem = "4.0.0"
+rmrtd-crypto = { version = "0.1.0", path = "../crypto" }
+sha2 = "0.11.1"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+host-crypto = ["rmrtd-core/host-crypto"]
+
+[[test]]
+name = "test_issuance_wire"
+path = "tests/test_issuance_wire.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "challenge_state_tests"
+path = "tests/test_challenge_state_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "passport_validator_tests"
+path = "tests/test_passport_validator_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "vector_security_tests"
+path = "tests/test_vector_security_tests.rs"
+required-features = ["host-crypto"]

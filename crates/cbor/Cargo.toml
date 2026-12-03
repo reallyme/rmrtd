@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "rmrtd-cbor"
+version.workspace = true
+description = "Deterministic CBOR and DAG-CBOR adapters for passport claims and artifacts."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+publish.workspace = true
+license.workspace = true
+include = [
+  "/Cargo.toml",
+  "/src/**/*.rs",
+  "!/src/**/tests/**",
+  "!/src/**/test_*.rs",
+  "/LICENSE-APACHE",
+  "/LICENSE-MIT",
+  "/NOTICE",
+]
+
+
+[dependencies]
+codec-cbor = { package = "reallyme-codec-cbor", version = "0.4.7" }
+thiserror = "2.0.21"
+zeroize = "1.9.1"
+
+[lints]
+workspace = true
+
+[[test]]
+name = "canonical_tests"
+path = "tests/test_canonical_tests.rs"
+
+[[test]]
+name = "cid_tests"
+path = "tests/test_cid_tests.rs"
+
+[[test]]
+name = "security_tests"
+path = "tests/test_security_tests.rs"

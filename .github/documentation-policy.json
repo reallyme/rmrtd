@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "documents": [
+    { "path": "ATTRIBUTION.md", "kind": "legal", "purpose": "Record third-party fixture provenance, redistribution requirements, and applicable notices." },
+    { "path": "DG_COMPLIANCE_CHECKLIST.md", "kind": "reference", "purpose": "Describe supported passport data groups, validation coverage, and retained standards evidence." },
+    { "path": "SECURITY_MEMORY_MODEL.md", "kind": "architecture", "purpose": "Define sensitive-data ownership, destruction guarantees, and cryptographic provider boundaries." },
+    { "path": "SERVER-CHECKS.md", "kind": "guide", "purpose": "Explain server-owned passport validation, challenge binding, and credential issuance responsibilities." },
+    { "path": "STANDARDS.md", "kind": "reference", "purpose": "Identify standards editions, amendments, and sections used by the implemented travel-document profiles." },
+    { "path": "conformance/ICAO_BSI_CONTROL_MAPPING.md", "kind": "reference", "purpose": "Map supported ICAO and BSI controls to implementation ownership and permanent verification evidence." },
+    { "path": "docs/BIOMETRIC_CONTAINERS.md", "kind": "guide", "purpose": "Document supported biometric container encodings and their structural validation boundaries." },
+    { "path": "docs/CHIP_PROTOCOLS.md", "kind": "guide", "purpose": "Explain supported chip authentication and access protocols, evidence, and transport responsibilities." },
+    { "path": "docs/DG1.md", "kind": "reference", "purpose": "Specify supported machine-readable-zone layouts, field validation, and data-group-one behavior." },
+    { "path": "docs/DG2.md", "kind": "reference", "purpose": "Specify facial image record parsing, supported biometric formats, and data-group-two validation." },
+    { "path": "docs/DG3.md", "kind": "reference", "purpose": "Specify fingerprint record parsing and validation for supported data-group-three formats." },
+    { "path": "docs/DG4.md", "kind": "reference", "purpose": "Specify iris record parsing and validation for supported data-group-four biometric formats." },
+    { "path": "docs/DISPLAYED_IMAGES.md", "kind": "reference", "purpose": "Define supported displayed portrait and signature image structures and image decoding limits." },
+    { "path": "docs/DOCUMENT_DETAILS.md", "kind": "reference", "purpose": "Describe additional personal and document detail fields, their encodings, and validation rules." },
+    { "path": "docs/LDS.md", "kind": "reference", "purpose": "Describe logical data structure files, data-group dispatch, and preservation of authenticated bytes." },
+    { "path": "docs/PASSIVE_AUTHENTICATION.md", "kind": "guide", "purpose": "Explain document signatures, data-group digests, issuer trust, and passive verification outcomes." },
+    { "path": "docs/RELEASE_READINESS.md", "kind": "contributing", "purpose": "Document pinned release policy, required validation commands, and development release blockers." },
+    { "path": "docs/REPOSITORY_PRIVACY.md", "kind": "contributing", "purpose": "Run excluded-path checks and their regression tests." },
+    { "path": "docs/SECURITY_INFOS.md", "kind": "reference", "purpose": "Define supported security information records, protocol identifiers, and advertised key validation." }
+  ]
+}

@@ -1,0 +1,37 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+// SPDX-License-Identifier: MIT OR Apache-2.0
+syntax = "proto3";
+
+package reallyme.rmrtd.truststore.v1;
+
+// References certificate and CRL files. The reader checks indexed identifiers
+// and issuer names against the original DER before using the entries.
+message TruststoreIndex {
+  uint32 schema_version = 1;
+  repeated DocumentSignerIndex document_signers = 2;
+  repeated RevocationListIndex revocation_lists = 3;
+  repeated RevokedSerialIndex revoked_serials = 4;
+}
+
+message DocumentSignerIndex {
+  string subject_key_identifier_hex = 1;
+  repeated ArtifactPath paths = 2;
+}
+
+message RevocationListIndex {
+  string issuer_sha256_hex = 1;
+  string path = 2;
+}
+
+message RevokedSerialIndex {
+  string issuer_sha256_hex = 1;
+  repeated Serial serials = 2;
+}
+
+message ArtifactPath {
+  string relative_path = 1;
+}
+
+message Serial {
+  string hex = 1;
+}

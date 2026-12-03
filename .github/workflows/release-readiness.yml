@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: Release readiness
+
+on:
+  workflow_call:
+    outputs:
+      verified_sha:
+        value: ${{ jobs.policy.outputs.verified_sha }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_BUILD_JOBS: "2"
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    outputs:
+      verified_sha: ${{ steps.verified.outputs.sha }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "26"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
+        with:
+          toolchain: 1.100.1
+          components: llvm-tools-preview
+
+      - name: Checkout release-readiness runner
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: reallyme/release-readiness
+          ref: 6586332b039ac6ca9723bc09bfc3003359132a6f
+          path: .release-readiness
+          persist-credentials: false
+
+      - name: Test release policy
+        run: node --test scripts/tests/test_release_readiness.mjs
+
+      - name: Check repository policy
+        run: node .release-readiness/scripts/run-consumer-check.mjs --policy-only
+
+      - name: Run release readiness checks
+        run: node .release-readiness/scripts/run-consumer-check.mjs
+
+      - name: Record verified source
+        id: verified
+        shell: bash
+        run: |
+          sha=$(git rev-parse --verify HEAD)
+          test "$sha" = "$GITHUB_SHA"
+          printf 'sha=%s\n' "$sha" >>"$GITHUB_OUTPUT"

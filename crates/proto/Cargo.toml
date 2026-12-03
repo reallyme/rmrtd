@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "rmrtd-proto"
+version.workspace = true
+description = "Versioned Protobuf contracts and generated messages for passport verification."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+publish.workspace = true
+license.workspace = true
+include = [
+  "/Cargo.toml",
+  "/src/**/*.rs",
+  "!/src/**/tests/**",
+  "!/src/**/test_*.rs",
+  "/LICENSE-APACHE",
+  "/LICENSE-MIT",
+  "/NOTICE",
+  "/build.rs",
+  "/generate_metadata.rs",
+  "/descriptor/metadata.binpb",
+  "/proto/**/*.proto",
+]
+
+[dependencies]
+zeroize = { version = "1.9.1", features = ["derive"] }
+buffa = { package = "reallyme-buffa", version = "=0.1.3", features = ["json", "zeroize"] }
+codec-proto = { package = "reallyme-codec-proto", version = "0.4.7", features = ["generated"] }
+serde = "1.0.229"
+serde_json = "1.0.154"
+
+[lints]
+workspace = true
+
+[build-dependencies]
+buffa-build = { package = "reallyme-buffa-build", version = "=0.1.3" }
+thiserror = "2.0.21"

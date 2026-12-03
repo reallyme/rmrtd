@@ -1,0 +1,180 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+// SPDX-License-Identifier: MIT OR Apache-2.0
+syntax = "proto3";
+
+package reallyme.rmrtd.metadata.v1;
+
+// Historical JSON projections use these schema fields and enum tokens. They
+// retain field order, explicit nulls and numeric arrays through generated
+// serializers; new issuance callers use the binary-evidence issuance contract.
+
+message FaceImageExpression {
+  enum Value {
+    Unspecified = 0;
+    Neutral = 1;
+    SmileClosed = 2;
+    SmileOpen = 3;
+    RaisedEyebrows = 4;
+    EyesLookingAway = 5;
+    Squinting = 6;
+    Frowning = 7;
+  }
+}
+
+message FaceImageEyeColor {
+  enum Value {
+    Unspecified = 0;
+    Black = 1;
+    Blue = 2;
+    Brown = 3;
+    Gray = 4;
+    Green = 5;
+    MultiColored = 6;
+    Pink = 7;
+    Unknown = 255;
+  }
+}
+
+message FaceImageType {
+  enum Value {
+    Basic = 0;
+    FullFrontal = 1;
+    TokenFrontal = 2;
+  }
+}
+
+message FaceImageFeatures {
+  enum Value {
+    Unspecified = 0;
+    FeaturesAreSpecified = 1;
+    Glasses = 2;
+    Moustache = 4;
+    Beard = 8;
+    TeethVisible = 16;
+    Blink = 32;
+    MouthOpen = 64;
+    LeftEyePatch = 128;
+    RightEyePatch = 256;
+    DarkGlasses = 512;
+    DistortingMedicalCondition = 1024;
+  }
+}
+
+message FaceImageHairColor {
+  enum Value {
+    Unspecified = 0;
+    Bald = 1;
+    Black = 2;
+    Blonde = 3;
+    Brown = 4;
+    Gray = 5;
+    White = 6;
+    Red = 7;
+    Green = 8;
+    Blue = 9;
+    Unknown = 255;
+  }
+}
+
+message FaceImageColorSpace {
+  enum Value {
+    Unspecified = 0;
+    Rgb24 = 1;
+    Yuv422 = 2;
+    Gray8 = 3;
+    Other = 4;
+  }
+}
+
+message FaceImageDataType {
+  enum Value {
+    Jpeg = 0;
+    Jpeg2000 = 1;
+  }
+}
+
+message FaceImageSourceType {
+  enum Value {
+    Unspecified = 0;
+    StaticPhotoUnknownSource = 1;
+    StaticPhotoDigitalCam = 2;
+    StaticPhotoScanner = 3;
+    VideoFrameUnknownSource = 4;
+    VideoFrameAnalogCam = 5;
+    VideoFrameDigitalCam = 6;
+    Unknown = 7;
+  }
+}
+
+message ImageType {
+  enum Value {
+    Portrait = 0;
+    Unknown = -1;
+    SignatureOrMark = 1;
+    Finger = 2;
+    Iris = 3;
+  }
+}
+
+message ImageMimeType {
+  enum Value {
+    Jpeg = 0;
+    Jpeg2000 = 1;
+    Wsq = 2;
+  }
+}
+
+message CertificateItem {
+  enum Value {
+    Fingerprint = 0;
+    IssuerName = 1;
+    SubjectName = 2;
+    SerialNumber = 3;
+    SignatureAlgorithm = 4;
+    PublicKeyAlgorithm = 5;
+    NotBefore = 6;
+    NotAfter = 7;
+  }
+}
+
+message FaceImageInfo {
+  optional FaceImageExpression.Value expression = 1 [json_name = "expression"];
+  optional FaceImageEyeColor.Value eye_color = 2 [json_name = "eye_color"];
+  optional FaceImageType.Value face_image_type = 3 [json_name = "face_image_type"];
+  optional FaceImageFeatures.Value features = 4 [json_name = "features"];
+  uint32 property_mask = 5 [json_name = "property_mask"];
+  optional FaceImageHairColor.Value hair_color = 6 [json_name = "hair_color"];
+  optional FaceImageColorSpace.Value image_color_space = 7 [json_name = "image_color_space"];
+  optional FaceImageDataType.Value image_data_type = 8 [json_name = "image_data_type"];
+  optional FaceImageSourceType.Value source_type = 9 [json_name = "source_type"];
+}
+
+message FaceImageInfoCodes {
+  uint32 expression = 1 [json_name = "expression"];
+  uint32 eye_color = 2 [json_name = "eye_color"];
+  uint32 face_image_type = 3 [json_name = "face_image_type"];
+  uint32 features = 4 [json_name = "features"];
+  uint32 hair_color = 5 [json_name = "hair_color"];
+  uint32 image_color_space = 6 [json_name = "image_color_space"];
+  uint32 image_data_type = 7 [json_name = "image_data_type"];
+  uint32 source_type = 8 [json_name = "source_type"];
+}
+
+message DataGroupHash {
+  string id = 1 [json_name = "id"];
+  uint64 sod_hash_len = 2 [json_name = "sod_hash_len"];
+  uint64 computed_hash_len = 3 [json_name = "computed_hash_len"];
+  bool match = 4 [json_name = "match"];
+}
+
+message X509CertificateSummary {
+  string fingerprint_sha1 = 1 [json_name = "fingerprint_sha1"];
+  string issuer_name = 2 [json_name = "issuer_name"];
+  string subject_name = 3 [json_name = "subject_name"];
+  string serial_number = 4 [json_name = "serial_number"];
+  string signature_algorithm = 5 [json_name = "signature_algorithm"];
+  string public_key_algorithm = 6 [json_name = "public_key_algorithm"];
+  string not_before = 7 [json_name = "not_before"];
+  string not_after = 8 [json_name = "not_after"];
+  string pem = 9 [json_name = "pem"];
+}

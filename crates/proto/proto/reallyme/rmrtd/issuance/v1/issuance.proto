@@ -1,0 +1,77 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+// SPDX-License-Identifier: MIT OR Apache-2.0
+syntax = "proto3";
+
+package reallyme.rmrtd.issuance.v1;
+
+// Evidence is untrusted until the verifier checks it against its own trust
+// anchors, clock, and single-use challenge.
+message IssuanceRequest {
+  string session_id = 1;
+  string credential_type = 2;
+  bytes subject_public_key = 3;
+  bytes claims_cbor = 4;
+  bytes claims_cbor_sha256 = 5;
+  bytes fingerprint_cbor_sha256 = 6;
+  PassportEvidence evidence = 7;
+  ActiveAuthenticationProof challenge_proof = 8;
+}
+
+// Carry complete received LDS objects. Their original encoding is needed for
+// signature and digest verification.
+message PassportEvidence {
+  bytes sod = 1;
+  optional bytes com = 2;
+  optional bytes card_access = 3;
+  bytes dg1 = 4;
+  bytes dg2 = 5;
+  optional bytes dg11 = 6;
+  optional bytes dg12 = 7;
+  optional bytes dg14 = 8;
+  optional bytes dg15 = 9;
+  optional bytes aa_signature = 10;
+  optional bytes auth_data = 11;
+  ChipAuthenticationProof ca_proof = 12;
+}
+
+message ActiveAuthenticationProof {
+  bytes challenge_nonce = 1;
+  bytes challenge_signature = 2;
+  // Existing algorithm identifier validated against the authenticated DG15 key.
+  string signature_alg = 3;
+}
+
+message ChipAuthenticationProof {
+  bytes challenge_nonce = 1;
+  bytes nonce_mac = 2;
+  string mac_alg = 3;
+  optional string security_info_oid = 4;
+}
+
+enum IssuanceErrorReason {
+  ISSUANCE_ERROR_REASON_UNSPECIFIED = 0;
+  ISSUANCE_ERROR_REASON_MALFORMED_REQUEST = 1;
+  ISSUANCE_ERROR_REASON_RESOURCE_LIMIT = 2;
+  ISSUANCE_ERROR_REASON_MISSING_EVIDENCE = 3;
+  ISSUANCE_ERROR_REASON_INVALID_EVIDENCE = 4;
+  ISSUANCE_ERROR_REASON_INTEGRITY_FAILURE = 5;
+  ISSUANCE_ERROR_REASON_UNSUPPORTED = 6;
+  ISSUANCE_ERROR_REASON_CHALLENGE_EXPIRED = 7;
+  ISSUANCE_ERROR_REASON_CHALLENGE_REPLAYED = 8;
+  ISSUANCE_ERROR_REASON_CHALLENGE_MISMATCH = 9;
+  ISSUANCE_ERROR_REASON_TRUST_FAILURE = 10;
+  ISSUANCE_ERROR_REASON_INTERNAL_FAILURE = 11;
+}
+
+message IssuanceVerified {
+  // The signature was verified against a verifier-issued challenge that was
+  // successfully consumed. This is separate from holder verification.
+  bool active_authentication_verified = 1;
+}
+
+message IssuanceValidationResult {
+  oneof outcome {
+    IssuanceVerified verified = 1;
+    IssuanceErrorReason error = 2;
+  }
+}

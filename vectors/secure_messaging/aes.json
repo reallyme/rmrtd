@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "source": "Independent public synthetic fixtures computed with OpenSSL CLI; ICAO Doc 9303 Part 11 9.8; NIST SP 800-38B 6.2.",
+  "provider": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+  "cases": [
+    {
+      "suite": 128,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f",
+      "counter": "0000000000000000fffffffffffffffe",
+      "command": "00a4020c02011e00",
+      "protected_command": "0ca4020c2087110113cc73c0bd3a15e9696f9ce46d15bfa49701008e08f50ea43ce3dc748a00",
+      "response": "871101b288b4202e87f6ac61af2cc866095a85990290008e086b93001b0e3597b49000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "00000000000000010000000000000000"
+    },
+    {
+      "suite": 128,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f",
+      "counter": "123456789abcdef0fffffffffffffffe",
+      "command": "00b1020c000002011e0000",
+      "protected_command": "0cb1020c0000208510668f90ce0ffac1cbc86b7df18928b654970200008e0891d78ba151a41ff90000",
+      "response": "85105f23e5ed44ef5b86c307c5c7d9d2fc00990290008e08f8ceb19313f9d9b09000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "123456789abcdef10000000000000000"
+    },
+    {
+      "suite": 128,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f",
+      "counter": "0000000000000000fffffffffffffffe",
+      "command": "00a5020c000002011e0101",
+      "protected_command": "0ca5020c000020851013cc73c0bd3a15e9696f9ce46d15bfa4970201018e086c6fef222d88d5b60000",
+      "response": "8510b288b4202e87f6ac61af2cc866095a85990290008e086cd830fbf689b2779000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "00000000000000010000000000000000"
+    },
+    {
+      "suite": 192,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f3031323334353637",
+      "counter": "0000000000000000fffffffffffffffe",
+      "command": "00a4020c02011e00",
+      "protected_command": "0ca4020c20871101329dc3a4eb097bd91ce903b58409c7949701008e08497a5e4d7fb4697100",
+      "response": "871101a4e9bc527713374883ad2d99d08f0e6b990290008e08cf3a3e769dc436049000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "00000000000000010000000000000000"
+    },
+    {
+      "suite": 192,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f3031323334353637",
+      "counter": "123456789abcdef0fffffffffffffffe",
+      "command": "00b1020c000002011e0000",
+      "protected_command": "0cb1020c0000208510e835462e1d8c7091646d4119abfa2354970200008e0804be3f4eac6aff480000",
+      "response": "8510c57a720532f77276a5f52960c4315487990290008e0826c7c97c7535b87c9000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "123456789abcdef10000000000000000"
+    },
+    {
+      "suite": 192,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f3031323334353637",
+      "counter": "0000000000000000fffffffffffffffe",
+      "command": "00a5020c000002011e0101",
+      "protected_command": "0ca5020c0000208510329dc3a4eb097bd91ce903b58409c794970201018e08e3bc8f039a93ae940000",
+      "response": "8510a4e9bc527713374883ad2d99d08f0e6b990290008e088bc12c3b038eaef69000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "00000000000000010000000000000000"
+    },
+    {
+      "suite": 256,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "counter": "0000000000000000fffffffffffffffe",
+      "command": "00a4020c02011e00",
+      "protected_command": "0ca4020c208711017582be63ba9704e76d7fc8eefb2eb2fb9701008e08a5050eb3b36f79ba00",
+      "response": "871101f7fb694dcd1ea7ba11aaced3e4f57e73990290008e08fce33f6444807aec9000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "00000000000000010000000000000000"
+    },
+    {
+      "suite": 256,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "counter": "123456789abcdef0fffffffffffffffe",
+      "command": "00b1020c000002011e0000",
+      "protected_command": "0cb1020c000020851006ce5bb2a29a70f05fc905a2e1e4a710970200008e08a61ba1eb85b3e5590000",
+      "response": "8510acb5d273a3263e4b83cc9a4df9c56573990290008e08f05985068ad83de29000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "123456789abcdef10000000000000000"
+    },
+    {
+      "suite": 256,
+      "encryption_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "authentication_key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "counter": "0000000000000000fffffffffffffffe",
+      "command": "00a5020c000002011e0101",
+      "protected_command": "0ca5020c00002085107582be63ba9704e76d7fc8eefb2eb2fb970201018e08a4b8ec3baa51e9310000",
+      "response": "8510f7fb694dcd1ea7ba11aaced3e4f57e73990290008e080faa146b5a6d15a79000",
+      "plaintext": "60145f01",
+      "status": 36864,
+      "final_counter": "00000000000000010000000000000000"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: Repository privacy
+
+on:
+  workflow_call:
+    outputs:
+      verified_sha:
+        value: ${{ jobs.excluded-paths.outputs.verified_sha }}
+
+permissions:
+  contents: read
+
+jobs:
+  excluded-paths:
+    name: Excluded paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      verified_sha: ${{ steps.verified.outputs.sha }}
+    steps:
+      - name: Checkout complete candidate history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Reject tracked and historical excluded paths
+        run: python3 scripts/check_repository_privacy.py --index --history HEAD
+
+      - name: Exercise force-add and history regressions
+        run: python3 -m unittest discover -s scripts/tests -p test_repository_privacy.py
+
+      - name: Record verified source
+        id: verified
+        shell: bash
+        run: |
+          sha=$(git rev-parse --verify HEAD)
+          test "$sha" = "$GITHUB_SHA"
+          printf 'sha=%s\n' "$sha" >>"$GITHUB_OUTPUT"

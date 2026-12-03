@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[workspace]
+resolver = "3"
+members = [
+  "crates/cbor",
+  "crates/core",
+  "crates/crypto",
+  "crates/proto",
+  "crates/proto-codec",
+  "crates/types",
+]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+repository = "https://github.com/reallyme/rmrtd"
+license = "MIT OR Apache-2.0"
+publish = true
+
+[workspace.dependencies]
+time = { version = "0.3.55", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+[profile.release]
+# Stack-cleanup qualification covers this exact optimized profile. Unwinding
+# preserves the native adapters' panic-containment and cleanup boundaries.
+lto = true
+codegen-units = 1
+panic = "unwind"
+overflow-checks = true

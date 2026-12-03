@@ -1,0 +1,324 @@
+ISO-IEC-39794-4-ed-1-v1 {iso(1) standard(0) iso-iec-39794(39794) part-4(4) ed-1(1) v1(1) iso-iec-39794-4(0)}
+
+-- Use of ISO/IEC copyright in this Schema is licensed for the purpose of 
+-- developing, implementing, and using software based on this Schema, subject 
+-- to the following conditions:
+-- 
+-- * Software developed from this Schema must retain the Copyright Notice, 
+--   this list of conditions and the disclaimer below ("Disclaimer").
+-- 
+-- * Neither the name or logo of ISO or of IEC, nor the names of specific 
+--   contributors, may be used to endorse or promote software derived from 
+--   this Schema without specific prior written permission. 
+-- 
+-- * The software developer shall attribute the Schema to ISO/IEC and 
+--   identify the ISO/IEC standard from which it is taken. Such attribution 
+--   (e.g., "This software makes use of the Schema from ISO/IEC 39794-4 
+--   within modifications permitted in the relevant ISO/IEC standard. 
+--   Please reproduce this note if possible."), may be placed in the 
+--   software itself or any other reasonable location.
+-- 
+-- The Disclaimer is:
+-- THE SCHEMA ON WHICH THIS SOFTWARE IS BASED IS PROVIDED BY THE COPYRIGHT 
+-- HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, 
+-- INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY 
+-- AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
+-- THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, 
+-- INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT 
+-- NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+-- DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY 
+-- THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+-- (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+-- THE CODE COMPONENTS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+	IMPORTS 
+		QualityBlocks,
+		ScoreOrError,
+		RegistryIdBlock,
+		CertificationIdBlocks,
+		CaptureDateTimeBlock,
+		PADDataBlock,
+		VersionBlock,
+		CoordinateCartesian2DUnsignedShortBlock,
+		ExtendedDataBlock
+	FROM ISO-IEC-39794-1-ed-1-v1;
+
+	PositionCode ::= ENUMERATED {
+		unknownPosition(0),
+		rightThumbFinger(1),
+		rightIndexFinger(2),
+		rightMiddleFinger(3),
+		rightRingFinger(4),
+		rightLittleFinger(5),
+		leftThumbFinger(6),
+		leftIndexFinger(7),
+		leftMiddleFinger(8),
+		leftRingFinger(9),
+		leftLittleFinger(10),
+		rightFourFingers(13),
+		leftFourFingers(14),
+		bothThumbFingers(15),
+		rightExtraDigitFinger(16),
+		leftExtraDigitFinger(17),
+		unknownFrictionRidge(18),
+		entireJointImage(19),
+		unknownPalm(20),
+		rightFullPalm(21),
+		rightWritersPalm(22),
+		rightLowerPalm(23),
+		rightUpperPalm(24),
+		rightOtherPalm(25),
+		rightInterdigital(26),
+		rightThenar(27),
+		rightHypothenar(28),
+		leftFullPalm(29),
+		leftWritersPalm(30),
+		leftLowerPalm(31),
+		leftUpperPalm(32),
+		leftOtherPalm(33),
+		leftInterdigital(34),
+		leftThenar(35),
+		leftHypothenar(36),
+		rightGrasp(37),
+		leftGrasp(38),
+		rightIndexMiddleFingers(40),
+		rightMiddleRingFingers(41),
+		rightRingLittleFingers(42),
+		leftIndexMiddleFingers(43),
+		leftMiddleRingFingers(44),
+		leftRingLittleFingers(45),
+		rightIndexLeftIndexFingers(46),
+		rightIndexMiddleRingFingers(47),
+		rightMiddleRingLittleFingers(48),
+		leftIndexMiddleRingFingers(49),
+		leftMiddleRingLittleFingers(50),
+		rightFourFingertips(51),
+		leftFourFingertips(52),
+		rightFingertips(53),
+		leftFingertips(54),
+		leftMiddleIndexRightIndexMiddleFingers(55),
+		unknownSole(60),
+		rightSole(61),
+		leftSole(62),
+		unknownToe(63),
+		rightBigToe(64),
+		rightSecondToe(65),
+		rightMiddleToe(66),
+		rightFourthToe(67),
+		rightLittleToe(68),
+		leftBigToe(69),
+		leftSecondToe(70),
+		leftMiddleToe(71),
+		leftFourthToe(72),
+		leftLittleToe(73),
+		rightFrontBallFoot(74),
+		rightBackHeelFoot(75),
+		leftFrontBallFoot(76),
+		leftBackHeelFoot(77),
+		rightMiddleFoot(78),
+		leftMiddleFoot(79),
+		rightCarpalDelta(81),
+		leftCarpalDelta(82),
+		rightFullWithWriterPalm(83),
+		leftFullWithWriterPalm(84),
+		rightBracelet(85),
+		leftBracelet(86),
+		otherPosition(999)
+	}
+
+	PositionExtensionBlock ::= SEQUENCE {
+		fallback [0] PositionCode,
+		...
+	}
+
+	Position ::= CHOICE {
+		code [0] PositionCode,
+		extensionBlock [1] PositionExtensionBlock
+	}
+
+	ImpressionCode ::= ENUMERATED {
+		plainContact(0),
+		rolledContact(1),
+		latentImage(4),
+		swipeContact(8),
+		stationarySubjectContactlessPlain(24),
+		stationarySubjectContactlessRolled(25),
+		movingSubjectContactlessPlain(41),
+		movingSubjectContactlessRolled(42),
+		otherImpression(28),
+		unknownImpression(29)
+	}
+
+	ImpressionExtensionBlock ::= SEQUENCE {
+		fallback [0] ImpressionCode,
+		...
+	}
+
+	Impression ::= CHOICE {
+		code [0] ImpressionCode,
+		extensionBlock [1] ImpressionExtensionBlock
+	}
+
+	CaptureDeviceTechnologyIdCode ::= ENUMERATED {
+		unknownCaptureDeviceTechnology(0),
+		otherCaptureDeviceTechnology(1),
+		scannedInkOnPaper(2),
+		opticalTIRBrightField(3),
+		opticalTIRDarkField(4),
+		opticalImage(5),
+		opticalLowFrequency3DMapped(6),
+		opticalHighFrequency3DMapped(7),
+		capacitive(9),
+		capacitiveRF(10),
+		electroLuminescence(11),
+		reflectedUltrasonic(12),
+		impediographicUltrasonic(13),
+		thermal(14),
+		directPressure(15),
+		indirectPressure(16),
+		liveTape(17),
+		latentImpression(18),
+		latentPhoto(19),
+		latentMolded(20),
+		latentTracing(21),
+		latentLift(22)
+	}
+
+	CaptureDeviceTechnologyIdExtensionBlock ::= SEQUENCE {
+		fallback [0] CaptureDeviceTechnologyIdCode,
+		...
+	}
+
+	CaptureDeviceTechnologyId ::= CHOICE {
+		code [0] CaptureDeviceTechnologyIdCode,
+		extensionBlock [1] CaptureDeviceTechnologyIdExtensionBlock
+	}
+
+	ImageDataFormatCode ::= ENUMERATED {
+		pgm(0),
+		wsq(1),
+		jpeg2000Lossy(2),
+		jpeg2000Lossless(3),
+		png(4)
+	}
+
+	ImageDataFormatExtensionBlock ::= SEQUENCE {
+		...
+	}
+
+	ImageDataFormat ::= CHOICE {
+		code [0] ImageDataFormatCode,
+		extensionBlock [1] ImageDataFormatExtensionBlock
+	}
+
+	CoordinateBlock ::= CoordinateCartesian2DUnsignedShortBlock
+
+	CoordinatesBlock ::= SEQUENCE (SIZE(2..MAX)) OF CoordinateBlock
+
+	SegmentBlock ::= SEQUENCE {
+		position [0] Position,
+		enclosingCoordinatesBlock [1] CoordinatesBlock,
+		orientation [2] INTEGER (0..255) OPTIONAL,
+		qualityBlocks [3] QualityBlocks OPTIONAL,
+		confidence [4] ScoreOrError OPTIONAL,
+		...
+	}
+
+	SegmentBlocks ::= SEQUENCE OF SegmentBlock
+
+	SegmentationBlock ::= SEQUENCE {
+		algorithmIdBlock [0] RegistryIdBlock,
+		segmentBlocks [1] SegmentBlocks,
+		...
+	}
+
+	AnnotationReasonCode ::= ENUMERATED {
+		unknown(0),
+		other(1),
+		amputated(2),
+		unableToPrint(3),
+		bandaged(4),
+		physicallyChallenged(5),
+		diseased(6)
+	}
+
+	AnnotationReasonExtensionBlock ::= SEQUENCE {
+		fallback [0] AnnotationReasonCode,
+		...
+	}
+
+	AnnotationReason ::= CHOICE {
+		code [0] AnnotationReasonCode,
+		extensionBlock [1] AnnotationReasonExtensionBlock
+	}
+
+	AnnotationBlock ::= SEQUENCE {
+		position [0] Position,
+		reason [1] AnnotationReason,
+		...
+	}
+
+	UnitDimensionCode ::= ENUMERATED {
+		inch(0),
+		cm(1)
+	}
+
+	SpatialSamplingRateBlock ::= SEQUENCE {
+		samplesPerUnit [0] INTEGER (0..65535),
+		unitDimension [1] UnitDimensionCode
+	}
+
+	CaptureDeviceBlock ::= SEQUENCE {
+		modelIdBlock [0] RegistryIdBlock,
+		technologyId [1] CaptureDeviceTechnologyId OPTIONAL,
+		certificationIdBlocks [2] CertificationIdBlocks OPTIONAL,
+		...
+	}
+
+	FingerRotation ::= INTEGER (0..359)
+
+	SegmentationBlocks ::= SEQUENCE OF SegmentationBlock
+
+	AnnotationBlocks ::= SEQUENCE OF AnnotationBlock
+
+	CommentBlock ::= VisibleString
+
+	CommentBlocks ::= SEQUENCE OF CommentBlock
+
+	VendorSpecificDataBlock ::= ExtendedDataBlock
+
+	VendorSpecificDataBlocks ::= SEQUENCE OF VendorSpecificDataBlock
+
+	RepresentationBlock ::= SEQUENCE {
+		position [0] Position,
+		impression [1] Impression,
+		imageDataFormat [2] ImageDataFormat,
+		imageData [3] OCTET STRING,
+		captureDateTimeBlock [4] CaptureDateTimeBlock OPTIONAL,
+		captureDeviceBlock [5] CaptureDeviceBlock OPTIONAL,
+		qualityBlocks [6] QualityBlocks OPTIONAL,
+		spatialSamplingRateBlock [7] SpatialSamplingRateBlock OPTIONAL,
+		positionComputedByCaptureSystem [8] BOOLEAN OPTIONAL,
+		originalRotation [9] FingerRotation OPTIONAL,
+		imageRotatedToVertical [10] BOOLEAN OPTIONAL,
+		imageHasBeenLossilyCompressed [11] BOOLEAN OPTIONAL,
+		segmentationBlocks [12] SegmentationBlocks OPTIONAL,
+		annotationBlocks [13] AnnotationBlocks OPTIONAL,
+		pADDataBlock [14] PADDataBlock OPTIONAL,
+		commentBlocks [15] CommentBlocks OPTIONAL,
+		vendorSpecificDataBlocks [16] VendorSpecificDataBlocks OPTIONAL,
+		...
+	}
+
+	RepresentationBlocks ::= SEQUENCE OF RepresentationBlock
+
+	FingerImageDataBlock ::= [APPLICATION 4] SEQUENCE {
+		versionBlock [0] VersionBlock,
+		representationBlocks [1] RepresentationBlocks,
+		...
+	}
+
+END
+

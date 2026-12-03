@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Encoded fixtures must retain their exact bytes across platform checkouts.
+*.bin binary
+*.binpb binary
+*.cbor binary
+*.der binary
+*.j2k binary
+*.jp2 binary
+*.jpg binary
+*.pb binary
+*.wsq binary
+
+# Retain published schemas and required notices verbatim, including whitespace.
+vectors/iso39794_*/*.asn -text -whitespace
+crates/core/ISO39794*-NOTICE.txt -text -whitespace

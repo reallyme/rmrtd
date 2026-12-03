@@ -1,0 +1,120 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+// SPDX-License-Identifier: MIT OR Apache-2.0
+syntax = "proto3";
+
+package reallyme.rmrtd.claims.v1;
+
+// Logical input to the issuance claim encoder. Legacy CBOR is a signed and
+// hashed projection of these fields and the verifier-derived values below.
+// The date of birth, issue date, and expiry date use Gregorian YYYY-MM-DD.
+message ClaimInput {
+  string id_full_name = 1;
+  string id_given_name = 2;
+  string id_family_name = 3;
+  string id_date_of_birth = 4;
+  string id_sex = 5;
+  string id_nationality = 6;
+  string id_issuing_state = 7;
+  optional string id_place_of_birth = 8;
+  string id_document_type = 9;
+  string id_document_number = 10;
+  string id_date_of_issue = 11;
+  string id_date_of_expiry = 12;
+  bytes pass_chip_id = 101;
+  bytes pass_dg1_hash = 102;
+  bytes pass_dg2_hash = 103;
+  bytes pass_dg11_hash = 104;
+  bytes pass_dg12_hash = 105;
+  bytes pass_doc_composite_hash = 106;
+  bool pass_sod_signature_valid = 107;
+  bytes pass_doc_number_hash = 109;
+  string photo_url = 200;
+  string photo_enc_alg = 201;
+  string photo_enc_key_ref = 202;
+  bytes photo_digest = 203;
+  string photo_mime = 204;
+  bytes photo_cipher_digest = 205;
+}
+
+// Authoritative logical contents of an issued claim record. Existing proofs
+// hash the deterministic CBOR projection keyed by ClaimTag.
+message ClaimRecord {
+  ClaimInput input = 1;
+  ClaimDerivations derivations = 2;
+}
+
+message ClaimDerivations {
+  bool over_13 = 1;
+  bool over_15 = 2;
+  bool over_16 = 3;
+  bool over_17 = 4;
+  bool over_18 = 5;
+  bool over_21 = 6;
+  // SHA-256 of the claim CBOR with the claims digest itself omitted.
+  bytes claims_digest = 7;
+  // SHA-256 of the CBOR projection keyed by FingerprintKey.
+  bytes fingerprint_digest = 8;
+}
+
+message FingerprintRecord {
+  bytes chip_id = 1;
+  bytes dg1_hash = 2;
+  bytes dg2_hash = 3;
+  bytes dg11_hash = 4;
+  bytes dg12_hash = 5;
+  bytes doc_composite_hash = 6;
+  bool sod_signature_valid = 7;
+}
+
+// The numeric identifiers define the legacy CBOR map keys. Preserve them
+// when adding fields so previously issued digests remain verifiable.
+enum ClaimTag {
+  CLAIM_TAG_UNSPECIFIED = 0;
+  CLAIM_TAG_FULL_NAME = 1;
+  CLAIM_TAG_GIVEN_NAME = 2;
+  CLAIM_TAG_FAMILY_NAME = 3;
+  CLAIM_TAG_DATE_OF_BIRTH = 4;
+  CLAIM_TAG_SEX = 5;
+  CLAIM_TAG_NATIONALITY = 6;
+  CLAIM_TAG_ISSUING_STATE = 7;
+  CLAIM_TAG_PLACE_OF_BIRTH = 8;
+  CLAIM_TAG_DOCUMENT_TYPE = 9;
+  CLAIM_TAG_DOCUMENT_NUMBER = 10;
+  CLAIM_TAG_DATE_OF_ISSUE = 11;
+  CLAIM_TAG_DATE_OF_EXPIRY = 12;
+  CLAIM_TAG_OVER_13 = 20;
+  CLAIM_TAG_OVER_15 = 21;
+  CLAIM_TAG_OVER_16 = 22;
+  CLAIM_TAG_OVER_17 = 23;
+  CLAIM_TAG_OVER_18 = 24;
+  CLAIM_TAG_OVER_21 = 25;
+  CLAIM_TAG_CHIP_ID = 101;
+  CLAIM_TAG_DG1_HASH = 102;
+  CLAIM_TAG_DG2_HASH = 103;
+  CLAIM_TAG_DG11_HASH = 104;
+  CLAIM_TAG_DG12_HASH = 105;
+  CLAIM_TAG_DOC_COMPOSITE_HASH = 106;
+  CLAIM_TAG_SOD_SIGNATURE_VALID = 107;
+  CLAIM_TAG_CLAIMS_DIGEST = 108;
+  CLAIM_TAG_DOC_NUMBER_HASH = 109;
+  CLAIM_TAG_FINGERPRINT_DIGEST = 110;
+  CLAIM_TAG_PHOTO_URL = 200;
+  CLAIM_TAG_PHOTO_ENC_ALG = 201;
+  CLAIM_TAG_PHOTO_ENC_KEY_REF = 202;
+  CLAIM_TAG_PHOTO_DIGEST = 203;
+  CLAIM_TAG_PHOTO_MIME = 204;
+  CLAIM_TAG_PHOTO_CIPHER_DIGEST = 205;
+}
+
+// Lowercase selector names, with FINGERPRINT_KEY_ removed, are the exact
+// legacy CBOR text keys. Their encoded order follows the retained CBOR profile.
+enum FingerprintKey {
+  FINGERPRINT_KEY_UNSPECIFIED = 0;
+  FINGERPRINT_KEY_CHIP_ID = 1;
+  FINGERPRINT_KEY_DG1_HASH = 2;
+  FINGERPRINT_KEY_DG2_HASH = 3;
+  FINGERPRINT_KEY_DG11_HASH = 4;
+  FINGERPRINT_KEY_DG12_HASH = 5;
+  FINGERPRINT_KEY_DOC_COMPOSITE_HASH = 6;
+  FINGERPRINT_KEY_SOD_SIGNATURE_VALID = 7;
+}

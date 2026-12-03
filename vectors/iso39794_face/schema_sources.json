@@ -1,0 +1,10 @@
+{
+  "iso_face.asn": {
+    "url": "https://standards.iso.org/iso-iec/39794/-5/ed-1/en/iso-iec-39794-5-ed-1-v1.asn",
+    "sha256": "ec3b408bcced8db975e05c7b86b6285abf5ccd92834c50adb9c179d9df82844b"
+  },
+  "icao_face.asn": {
+    "url": "https://raw.githubusercontent.com/ICAO-TRIP-ISO-WG3/39794-5-AP/main/ID-ICAO-ISO-IEC-39794-5-ed-1-v1.asn",
+    "sha256": "30caef3cb56a5097776261443103031291c895dd1d14cf89f6b11d0ff4a0e798"
+  }
+}

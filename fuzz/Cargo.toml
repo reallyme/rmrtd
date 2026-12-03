@@ -1,0 +1,168 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "rmrtd-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+zeroize = "1.9.1"
+libfuzzer-sys = "0.4"
+rmrtd-core = { path = "../crates/core", features = ["host-crypto"] }
+rmrtd-crypto = { path = "../crates/crypto", features = ["host-crypto"] }
+tempfile = "3.27.0"
+
+[workspace]
+resolver = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "dsc_der"
+path = "fuzz_targets/tests/test_dsc_der.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "crl_der"
+path = "fuzz_targets/tests/test_crl_der.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "truststore_index_protobuf"
+path = "fuzz_targets/tests/test_truststore_index_protobuf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parser_boundaries"
+path = "fuzz_targets/tests/test_parser_boundaries.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bac_exchange"
+path = "fuzz_targets/tests/test_bac_exchange.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "secure_messaging"
+path = "fuzz_targets/tests/test_secure_messaging.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pace_exchange"
+path = "fuzz_targets/tests/test_pace_exchange.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pace_integrated"
+path = "fuzz_targets/tests/test_pace_integrated.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "active_authentication"
+path = "fuzz_targets/tests/test_active_authentication.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "chip_authentication"
+path = "fuzz_targets/tests/test_chip_authentication.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "terminal_authentication"
+path = "fuzz_targets/tests/test_terminal_authentication.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "card_io"
+path = "fuzz_targets/tests/test_card_io.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "finger_record"
+path = "fuzz_targets/tests/test_finger_record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iris_record"
+path = "fuzz_targets/tests/test_iris_record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iso39794_common"
+path = "fuzz_targets/tests/test_iso39794_common.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iso39794_face"
+path = "fuzz_targets/tests/test_iso39794_face.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iso39794_finger"
+path = "fuzz_targets/tests/test_iso39794_finger.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iso39794_iris"
+path = "fuzz_targets/tests/test_iso39794_iris.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "signature_provider"
+path = "fuzz_targets/tests/test_signature_provider.rs"
+test = false
+doc = false
+bench = false

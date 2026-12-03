@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+version: v2
+plugins:
+  - local: protoc-gen-reallyme-buffa
+    out: crates/proto/src/generated
+    strategy: all
+    opt:
+      - views=false
+      - json=true
+      - zeroize=true
+      - unknown_fields=false
+      - deny_unknown_json_fields=true
+      - allow_unmatched_message_rules=false
+      - bytes_type_custom_in=.reallyme.rmrtd.issuance.v1=::codec_proto::guarded::SecretBytes
+      - string_type_custom_in=.reallyme.rmrtd.issuance.v1=::codec_proto::guarded::SecretString
+      - bytes_type_custom_in=.reallyme.rmrtd.claims.v1=::codec_proto::guarded::SecretBytes
+      - string_type_custom_in=.reallyme.rmrtd.claims.v1=::codec_proto::guarded::SecretString
+      - string_type_custom_in=.reallyme.rmrtd.truststore.v1=::codec_proto::guarded::SecretString
+      - bytes_type_custom_in=.reallyme.rmrtd.audit.v1=::codec_proto::guarded::SecretBytes
+      - bytes_type_custom_in=.reallyme.rmrtd.android.v1=::codec_proto::guarded::SecretBytes
+      - string_type_custom_in=.reallyme.rmrtd.metadata.v1=::codec_proto::guarded::SecretString
+      - json_policy_type=::codec_proto::guarded::SecretBytes
+      - json_policy_type=::codec_proto::guarded::SecretString
+  - local: protoc-gen-reallyme-buffa-packaging
+    out: crates/proto/src/generated
+    strategy: all

@@ -1,0 +1,380 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "rmrtd-core"
+version.workspace = true
+description = "ICAO passport parsing, authentication protocols, and validation policy."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+publish.workspace = true
+license.workspace = true
+include = [
+  "/Cargo.toml",
+  "/src/**/*.rs",
+  "!/src/**/tests/**",
+  "!/src/**/test_*.rs",
+  "/examples/**/*.rs",
+  "/LICENSE-APACHE",
+  "/LICENSE-MIT",
+  "/NOTICE",
+  "/ISO39794*-NOTICE.txt",
+]
+
+[lib]
+name = "rmrtd_core"
+
+[dependencies]
+der-core = { package = "der", version = "=0.8.3", default-features = false }
+codec-cbor = { package = "reallyme-codec-cbor", version = "0.4.7" }
+base64 = "0.23.1"
+buffa = { package = "reallyme-buffa", version = "=0.1.3" }
+codec-proto = { package = "reallyme-codec-proto", version = "0.4.7", optional = true }
+rmrtd-proto = { version = "0.1.0", path = "../proto" }
+rmrtd-types = { version = "0.1.0", path = "../types" }
+rmrtd-crypto = { version = "0.1.0", path = "../crypto" }
+time = { workspace = true, features = ["macros", "parsing", "std"] }
+tracing = "0.1"
+serde = { version = "1.0.229", features = ["derive"] }
+sha2 = { version = "0.11.1", features = ["zeroize"] }
+thiserror = "2.0.21"
+x509-parser = "0.18.1"
+pem = "4.0.0"
+openssl = { version = "0.10.82", features = ["vendored"], optional = true }
+sha1 = { version = "0.11.0", features = ["zeroize"] }
+zeroize = { version = "1.9.1", features = ["zeroize_derive"] }
+subtle = "2"
+secrecy = "0.10.3"
+arrayvec = "0.7.8"
+num-traits = "0.2"
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+time = { workspace = true, features = ["wasm-bindgen"] }
+
+[dev-dependencies]
+tracing-subscriber = { version = "0.3.23", features = ["fmt", "std"] }
+serde_json = "1.0.154"
+yasna = "0.6.0"
+hex = "0.4"
+rcgen = "0.14.10"
+tempfile = "3.27.0"
+proptest = "1.12.0"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+host-crypto = ["dep:codec-proto", "dep:openssl", "rmrtd-crypto/host-crypto"]
+
+[[test]]
+name = "active_authentication_info_conformance_tests"
+path = "tests/test_active_authentication_info_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "active_authentication_tests"
+path = "tests/test_active_authentication_tests.rs"
+
+[[test]]
+name = "additional_details_tests"
+path = "tests/test_additional_details_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "anti_clone_policy_matrix_tests"
+path = "tests/test_anti_clone_policy_matrix_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "asn1_capability_tests"
+path = "tests/test_asn1_capability_tests.rs"
+
+[[test]]
+name = "bac_conformance_tests"
+path = "tests/test_bac_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bac_tests"
+path = "tests/test_bac_tests.rs"
+
+[[test]]
+name = "baseline_security_tests"
+path = "tests/test_baseline_security_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "ber_tlv_boundary_tests"
+path = "tests/test_ber_tlv_boundary_tests.rs"
+
+[[test]]
+name = "biometric_tests"
+path = "tests/test_biometric_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_com_tests"
+path = "tests/test_bsi2008_com_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_dg14_tests"
+path = "tests/test_bsi2008_dg14_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_dg15_tests"
+path = "tests/test_bsi2008_dg15_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_dg1_tests"
+path = "tests/test_bsi2008_dg1_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_dg2_tests"
+path = "tests/test_bsi2008_dg2_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_dg3_tests"
+path = "tests/test_bsi2008_dg3_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_dg4_tests"
+path = "tests/test_bsi2008_dg4_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_integrity_tests"
+path = "tests/test_bsi2008_integrity_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "bsi2008_sod_tests"
+path = "tests/test_bsi2008_sod_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "card_access_conformance_tests"
+path = "tests/test_card_access_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "card_io_tests"
+path = "tests/test_card_io_tests.rs"
+
+[[test]]
+name = "chip_authentication_tests"
+path = "tests/test_chip_authentication_tests.rs"
+
+[[test]]
+name = "claims_binding_tests"
+path = "tests/test_claims_binding_tests.rs"
+
+[[test]]
+name = "cms_tests"
+path = "tests/test_cms_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "com_conformance_tests"
+path = "tests/test_com_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "com_security_tests"
+path = "tests/test_com_security_tests.rs"
+
+[[test]]
+name = "protocol_primitives_tests"
+path = "tests/test_protocol_primitives_tests.rs"
+
+[[test]]
+name = "datagroup_base_tests"
+path = "tests/test_datagroup_base_tests.rs"
+
+[[test]]
+name = "datagroup_parser_hash_tests"
+path = "tests/test_datagroup_parser_hash_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "dg11_conformance_tests"
+path = "tests/test_dg11_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "dg12_conformance_tests"
+path = "tests/test_dg12_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "dg14_conformance_tests"
+path = "tests/test_dg14_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "dg15_conformance_tests"
+path = "tests/test_dg15_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "dg1_conformance_tests"
+path = "tests/test_dg1_conformance_tests.rs"
+
+[[test]]
+name = "dg2_conformance_tests"
+path = "tests/test_dg2_conformance_tests.rs"
+
+[[test]]
+name = "dg7_conformance_tests"
+path = "tests/test_dg7_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "displayed_images_tests"
+path = "tests/test_displayed_images_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "efdir_info_conformance_tests"
+path = "tests/test_efdir_info_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "error_taxonomy_tests"
+path = "tests/test_error_taxonomy_tests.rs"
+
+[[test]]
+name = "face_record_tests"
+path = "tests/test_face_record_tests.rs"
+
+[[test]]
+name = "finger_record_tests"
+path = "tests/test_finger_record_tests.rs"
+
+[[test]]
+name = "foundations_property_tests"
+path = "tests/test_foundations_property_tests.rs"
+
+[[test]]
+name = "foundations_tests"
+path = "tests/test_foundations_tests.rs"
+
+[[test]]
+name = "iris_record_tests"
+path = "tests/test_iris_record_tests.rs"
+
+[[test]]
+name = "iso39794_common_tests"
+path = "tests/test_iso39794_common_tests.rs"
+
+[[test]]
+name = "iso39794_face_tests"
+path = "tests/test_iso39794_face_tests.rs"
+
+[[test]]
+name = "iso39794_finger_tests"
+path = "tests/test_iso39794_finger_tests.rs"
+
+[[test]]
+name = "iso39794_iris_tests"
+path = "tests/test_iso39794_iris_tests.rs"
+
+[[test]]
+name = "lds_identity_tests"
+path = "tests/test_lds_identity_tests.rs"
+
+[[test]]
+name = "lds_inventory_tests"
+path = "tests/test_lds_inventory_tests.rs"
+
+[[test]]
+name = "synthetic_lds_vector_tests"
+path = "tests/test_synthetic_lds_vector_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "logging_tests"
+path = "tests/test_logging_tests.rs"
+
+[[test]]
+name = "mrz_family_tests"
+path = "tests/test_mrz_family_tests.rs"
+
+[[test]]
+name = "mrz_regression_tests"
+path = "tests/test_mrz_regression_tests.rs"
+
+[[test]]
+name = "openssl_convert_tests"
+path = "tests/test_openssl_convert_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "pace_info_conformance_tests"
+path = "tests/test_pace_info_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "pace_key_spec_conformance_tests"
+path = "tests/test_pace_key_spec_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "pace_tests"
+path = "tests/test_pace_tests.rs"
+
+[[test]]
+name = "policy_and_redaction_tests"
+path = "tests/test_policy_and_redaction_tests.rs"
+
+[[test]]
+name = "portable_crypto_tests"
+path = "tests/test_portable_crypto_tests.rs"
+
+[[test]]
+name = "record_ownership_tests"
+path = "tests/test_record_ownership_tests.rs"
+
+[[test]]
+name = "secure_messaging_tests"
+path = "tests/test_secure_messaging_tests.rs"
+
+[[test]]
+name = "security_info_conformance_tests"
+path = "tests/test_security_info_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "security_infos_tests"
+path = "tests/test_security_infos_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "terminal_authentication_tests"
+path = "tests/test_terminal_authentication_tests.rs"
+
+[[test]]
+name = "truststore_loader_interop_tests"
+path = "tests/test_truststore_loader_interop_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "truststore_property_tests"
+path = "tests/test_truststore_property_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "vector_bin_full_conformance_tests"
+path = "tests/test_vector_bin_full_conformance_tests.rs"
+required-features = ["host-crypto"]
+
+[[test]]
+name = "vector_tests"
+path = "tests/test_vector_tests.rs"

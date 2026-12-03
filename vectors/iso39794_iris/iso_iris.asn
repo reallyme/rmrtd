@@ -1,0 +1,184 @@
+ISO-IEC-39794-6-ed-1-v1 {iso(1) standard(0) iso-iec-39794(39794) part-6(6) ed-1(1) v1(1) iso-iec-39794-6(0)}
+
+-- Use of ISO/IEC copyright in this Schema is licensed for the purpose of 
+-- developing, implementing, and using software based on this Schema, subject 
+-- to the following conditions:
+-- 
+-- * Software developed from this Schema must retain the Copyright Notice, 
+--   this list of conditions and the disclaimer below ("Disclaimer").
+-- 
+-- * Neither the name or logo of ISO or of IEC, nor the names of specific 
+--   contributors, may be used to endorse or promote software derived from 
+--   this Schema without specific prior written permission. 
+-- 
+-- * The software developer shall attribute the Schema to ISO/IEC and 
+--   identify the ISO/IEC standard from which it is taken. Such attribution 
+--   (e.g., "This software makes use of the Schema from ISO/IEC 39794-6 
+--   within modifications permitted in the relevant ISO/IEC standard. 
+--   Please reproduce this note if possible."), may be placed in the 
+--   software itself or any other reasonable location.
+-- 
+-- The Disclaimer is:
+-- THE SCHEMA ON WHICH THIS SOFTWARE IS BASED IS PROVIDED BY THE COPYRIGHT 
+-- HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, 
+-- INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY 
+-- AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
+-- THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, 
+-- INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT 
+-- NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+-- DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY 
+-- THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+-- (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+-- THE CODE COMPONENTS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+IMPORTS
+RegistryIdBlock, 
+VersionBlock, 
+QualityBlocks, 
+CertificationIdBlocks, 
+PADDataBlock,
+CaptureDateTimeBlock
+	FROM ISO-IEC-39794-1-ed-1-v1;
+
+IrisImageKindCode ::= ENUMERATED {
+	uncropped				(1) ,
+	vGA					(2) ,
+	cropped					(3) ,
+	croppedAndMasked			(7)
+}
+
+IrisImageKindExtensionBlock ::= SEQUENCE {
+	fallback [0]	 			IrisImageKindCode,
+	...
+}
+
+IrisImageKind ::= CHOICE {
+	code [0]				IrisImageKindCode,
+	extensionBlock [1]			IrisImageKindExtensionBlock
+}
+
+HorizontalOrientationCode ::= ENUMERATED {
+	undefined				(0) ,
+	leftToRight				(1) ,
+	rightToLeft				(2)
+}
+
+VerticalOrientationCode ::= ENUMERATED {
+	undefined				(0) ,
+	topToBottom				(1) ,
+	bottomToTop				(2)
+}
+
+CompressionHistoryCode ::= ENUMERATED {
+	undefined				(0) ,
+	losslessOrNone				(1) ,
+	lossy					(2)
+}
+
+CaptureDeviceTechnologyIdCode ::= ENUMERATED {
+	unknown					(0) ,
+	cMOSCCD					(1)
+}
+
+CaptureDeviceTechnologyIdExtensionBlock ::= SEQUENCE {
+	fallback [0]	 			CaptureDeviceTechnologyIdCode,
+	...
+}
+
+CaptureDeviceTechnologyId ::= CHOICE {
+	code [0]				CaptureDeviceTechnologyIdCode,
+	extensionBlock [1]			CaptureDeviceTechnologyIdExtensionBlock
+}
+
+EyeLabelCode ::= ENUMERATED {
+	unknown					(0) ,
+	rightIris				(1) ,
+	leftIris				(2)
+}
+
+
+CaptureDeviceBlock ::= SEQUENCE {
+	modelIdBlock [0] 			RegistryIdBlock					OPTIONAL,
+	technologyId [1]			CaptureDeviceTechnologyId	 		OPTIONAL,
+	certificationIdBlocks [2]		CertificationIdBlocks				OPTIONAL,
+	...
+}
+
+
+ImageDataFormatCode ::= ENUMERATED {
+	pgm					(0) ,
+	ppm					(1) ,
+	png					(2) ,
+	jpeg2000Lossless			(3) ,
+	jpeg2000Lossy				(4)
+}
+
+ImageDataFormatExtensionBlock ::= SEQUENCE {
+	...
+}
+
+ImageDataFormat ::= CHOICE {
+	code [0]				ImageDataFormatCode,
+	extensionBlock [1]			ImageDataFormatExtensionBlock
+}
+
+RangingErrorCode ::= ENUMERATED {
+	unassigned 				(0),
+	failed 					(1),
+	overflow 				(2)
+}
+
+RangeOrError ::= CHOICE {
+	range	[0]	INTEGER (2..65533),
+	errorCode	[1]	RangingErrorCode
+}
+
+RollAngleBlock ::= SEQUENCE {
+	angle [0] 				INTEGER (0..65534),
+	uncertainty [1]		 		INTEGER (0..65534) 				OPTIONAL
+}
+
+Coordinate ::= 	INTEGER	(1..65535)
+Diameter ::= 	INTEGER	(1..65535)
+
+LocalisationBlock ::= SEQUENCE {
+	irisCenterXSmallest [0] 		Coordinate 					OPTIONAL,
+	irisCenterXLargest [1] 			Coordinate 					OPTIONAL,
+	irisCenterYSmallest [2] 		Coordinate 					OPTIONAL,
+	irisCenterYLargest [3] 			Coordinate 					OPTIONAL,
+	irisDiameterSmallest [4] 		Diameter 					OPTIONAL,
+	irisDiameterLargest [5] 		Diameter 					OPTIONAL
+}
+
+RepresentationBlock ::= SEQUENCE {
+	eyeLabelCode [0]			EyeLabelCode,
+	irisImageKind [1]			IrisImageKind,
+	bitDepth [2]				INTEGER (8..24),
+	imageDataFormat [3]			ImageDataFormat,
+	horizontalOrientationCode [4]		HorizontalOrientationCode,
+	verticalOrientationCode [5]		VerticalOrientationCode,
+	compressionHistoryCode [6]		CompressionHistoryCode,
+	captureDateTimeBlock [7]		CaptureDateTimeBlock,
+	irisImageData [8]			OCTET STRING,
+	range [9]				RangeOrError				OPTIONAL,
+	captureDeviceBlock [10]			CaptureDeviceBlock				OPTIONAL,
+	qualityBlocks [11]			QualityBlocks		 			OPTIONAL,
+	rollAngleBlock [12]			RollAngleBlock					OPTIONAL,
+	localisationBlock [13]			LocalisationBlock				OPTIONAL,
+	pADDataBlock [14]			PADDataBlock					OPTIONAL,
+	...
+}
+
+RepresentationBlocks ::= SEQUENCE OF RepresentationBlock
+
+IrisImageDataBlock ::= [APPLICATION 6] SEQUENCE {
+	versionBlock [0] 			VersionBlock,
+	representationBlocks [1]		RepresentationBlocks,
+	...
+}
+
+END
+
