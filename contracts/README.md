@@ -10,6 +10,7 @@ shared ReallyMe libraries.
 
 | Package | Architectural role | Ownership |
 | --- | --- | --- |
+| `rmrtd` | `facade` | Named re-exports and consumer feature selection |
 | `rmrtd-core` | `domain` | Passport schemas, protocol state and validation decisions |
 | `rmrtd-types` | `domain` | Protected domain values and deterministic typed failures |
 | `rmrtd-crypto` | `provider` | Shared crypto integration and optional host providers |
@@ -17,9 +18,7 @@ shared ReallyMe libraries.
 | `rmrtd-proto` | `proto` | Versioned application schemas and generated Buffa messages |
 | `rmrtd-proto-codec` | `proto-codec` | Issuance request encoding, validated conversion and stable result mapping |
 
-No crate is an executable host or a public aggregation facade. NFC transport,
-camera/UI lifecycle, deployment, and FFI adapters are outside this release
-boundary.
+Applications own NFC transport, camera/UI lifecycle, deployment, and FFI adapters.
 
 ## Issuance contract
 

@@ -39,6 +39,11 @@ cargo deny --manifest-path fuzz/Cargo.toml --locked --all-features --config fuzz
 
 ## Crates.io release process
 
+The first publication of the `rmrtd` facade at version `0.1.0` uses
+`cargo publish --package rmrtd --locked` from a clean checkout. Its six component
+dependencies are already on crates.io. Use the coordinated workflow below for
+new workspace versions.
+
 The crate manifests identify the packages eligible for crates.io. The
 package preflight and release workflows are dispatched manually from `main`.
 Ordinary CI verifies source changes without uploading crates.
@@ -65,12 +70,12 @@ The two workflows follow the [ReallyMe COSE release process](https://github.com/
 1. Dispatch [Crates Package Preflight](../.github/workflows/crates-package-preflight.yml)
    with the release version and full source SHA of the current `main` tip.
    Preflight requires successful `Required CI` for that SHA, checks the
-   locked dependencies, and builds and inspects all six crate archives.
+   locked dependencies, and builds and inspects all publishable crate archives.
 2. After reviewing the successful preflight, dispatch [Crates.io Release](../.github/workflows/crates-release.yml)
    with the same inputs. The release job uses `CARGO_REGISTRY_TOKEN` and
    compares Cargo's repackaged archives with the reviewed bytes before uploading.
    It publishes `rmrtd-cbor`, `rmrtd-proto`, `rmrtd-types`, `rmrtd-crypto`,
-   `rmrtd-core`, and `rmrtd-proto-codec` in that order.
+   `rmrtd-core`, `rmrtd-proto-codec`, and `rmrtd` in that order.
 3. Set `finalize_github` when the GitHub release is also approved. The final
-   job creates the `rmrtd-v<version>` tag and GitHub release after all six
+   job creates the `rmrtd-v<version>` tag and GitHub release after all
    registry archives match the reviewed bytes.

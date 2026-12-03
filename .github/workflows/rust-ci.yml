@@ -109,7 +109,12 @@ jobs:
         run: cargo test --workspace --all-features --doc --locked
 
       - name: Run portable documentation and compile-fail tests
-        run: cargo test -p rmrtd-core --no-default-features --doc --locked
+        run: cargo test -p rmrtd-core -p rmrtd --no-default-features --doc --locked
+
+      - name: Test rmrtd at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd --all-features
+        env:
+          RUST_TEST_THREADS: "4"
 
       - name: Test rmrtd-core at MSRV
         run: cargo +1.100.1 test --locked --package rmrtd-core --all-features

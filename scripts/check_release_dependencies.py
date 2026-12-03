@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
 MEMBERS = frozenset(
-    {"rmrtd-core", "rmrtd-crypto", "rmrtd-types", "rmrtd-cbor", "rmrtd-proto", "rmrtd-proto-codec"}
+    {"rmrtd", "rmrtd-core", "rmrtd-crypto", "rmrtd-types", "rmrtd-cbor", "rmrtd-proto", "rmrtd-proto-codec"}
 )
 MAX_METADATA_BYTES = 32 * 1024 * 1024
 MAX_LOCK_BYTES = 4 * 1024 * 1024

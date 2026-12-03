@@ -27,6 +27,7 @@ from check_repository_privacy import PrivacyError, artifact_paths, check, check_
 ROOT = Path(__file__).resolve().parents[1]
 PUBLISH_ORDER = (
     "rmrtd-cbor", "rmrtd-proto", "rmrtd-types", "rmrtd-crypto", "rmrtd-core", "rmrtd-proto-codec",
+    "rmrtd",
 )
 RELEASE_VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
 COMMIT_SHA = re.compile(r"[0-9a-f]{40}\Z")

@@ -7,6 +7,7 @@
 **Rust library for parsing and verifying machine-readable travel documents**
 
 [![CI](https://github.com/reallyme/rmrtd/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/reallyme/rmrtd/actions/workflows/rust-ci.yml)
+[![crates.io](https://img.shields.io/crates/v/rmrtd.svg)](https://crates.io/crates/rmrtd)
 [![Licence](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](LICENSE-MIT)
 
 </div>
@@ -59,8 +60,8 @@ The parsing helper returns a typed document layout for a synthetic TD3 MRZ
 using default features.
 
 ```rust
-use rmrtd_core::DataGroupValidationError;
-use rmrtd_core::dg::mrz_info::{MrzDocumentType, parse_mrz_text};
+use rmrtd::core::DataGroupValidationError;
+use rmrtd::core::dg::mrz_info::{MrzDocumentType, parse_mrz_text};
 
 fn parse_document_layout() -> Result<MrzDocumentType, DataGroupValidationError> {
     let mrz = parse_mrz_text(concat!(
@@ -77,19 +78,22 @@ fn main() -> Result<(), DataGroupValidationError> {
 
 ### Rust dependencies
 
-When using the 0.1.0 release, add the crates your application needs. Review API
-compatibility when upgrading pre-1.0 releases.
+Add the `rmrtd` facade as your application dependency. Review API compatibility
+when upgrading pre-1.0 releases.
 
 ```toml
 [dependencies]
-rmrtd-core = "0.1.0"
-rmrtd-proto-codec = "0.1.0"
+rmrtd = "0.1.0"
 ```
 
 The default feature configuration uses portable parsing and crypto providers.
 Enable `host-crypto` for OpenSSL-backed host and truststore capabilities. The
-issuance verifier in `rmrtd-proto-codec` requires that feature. Request
+issuance verifier in `rmrtd::proto_codec` requires that feature. Request
 construction and encoding are portable.
+
+The facade re-exports each component crate by name. Use `rmrtd::core` for document
+and chip protocols, `rmrtd::proto` for generated messages, and `rmrtd::proto_codec`
+for issuance encoding and verification.
 
 Mobile applications supply their verification provider and CSCA trust anchors.
 Full server-side truststore ingestion is a host capability. See the
@@ -230,6 +234,7 @@ for the schemas and binding tools.
 
 | Crate | Responsibility |
 | --- | --- |
+| `rmrtd` | Public facade with named re-exports and feature selection |
 | `rmrtd-core` | MRTD document schemas, parsing, protocol state, and validation policy |
 | `rmrtd-crypto` | Shared crypto integration and optional OpenSSL host adapters |
 | `rmrtd-types` | Protected domain values and deterministic typed errors |

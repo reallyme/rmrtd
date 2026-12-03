@@ -58,6 +58,7 @@ context.assertRepositoryShapePolicy({
     { path: "crates/cbor", role: "adapter" },
     { path: "crates/proto", role: "proto" },
     { path: "crates/proto-codec", role: "proto-codec" },
+    { path: "crates/rmrtd", role: "facade" },
   ],
   subLanes: {},
   forbiddenPaths: [],
@@ -68,11 +69,12 @@ context.assertCargoWorkspacePolicy({
   requirePublishInclude: true,
   validatePublishablePathDependencies: true,
 });
+const publishedPackages = [
+  "rmrtd", "rmrtd-core", "rmrtd-types", "rmrtd-crypto", "rmrtd-cbor", "rmrtd-proto", "rmrtd-proto-codec",
+];
 context.assertCargoMetadataPolicy({
   metadataArgs: ["metadata", "--format-version", "1", "--no-deps", "--locked"],
-  packages: ["rmrtd-core", "rmrtd-types", "rmrtd-crypto", "rmrtd-cbor", "rmrtd-proto", "rmrtd-proto-codec"].map(
-    (name) => ({ name, publish: "public" }),
-  ),
+  packages: publishedPackages.map((name) => ({ name, publish: "public" })),
 });
 context.assertRustSourcePolicy({
   roots: ["."],
@@ -148,11 +150,11 @@ const workflow = ciWorkflows.code;
 context.assertRustReleasePolicy({
   release: { workflow, job: "ci", step: "Test on the release toolchain" },
   dependencyReview: { workflow, job: "ci", step: "Check locked dependencies" },
-  msrv: ["core", "types", "crypto", "cbor", "proto", "proto-codec"].map((crate) => ({
-    package: `rmrtd-${crate}`,
+  msrv: publishedPackages.map((name) => ({
+    package: name,
     workflow,
     job: "ci",
-    step: `Test rmrtd-${crate} at MSRV`,
+    step: `Test ${name} at MSRV`,
   })),
 });
 context.assertWorkflowPermissionsPolicy({

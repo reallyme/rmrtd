@@ -2704,6 +2704,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "rmrtd"
+version = "0.1.0"
+dependencies = [
+ "rmrtd-cbor",
+ "rmrtd-core",
+ "rmrtd-crypto",
+ "rmrtd-proto",
+ "rmrtd-proto-codec",
+ "rmrtd-types",
+]
+
+[[package]]
 name = "rmrtd-cbor"
 version = "0.1.0"
 dependencies = [

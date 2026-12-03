@@ -8,6 +8,7 @@ members = [
   "crates/crypto",
   "crates/proto",
   "crates/proto-codec",
+  "crates/rmrtd",
   "crates/types",
 ]
 exclude = ["fuzz"]

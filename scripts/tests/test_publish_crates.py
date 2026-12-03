@@ -18,7 +18,11 @@ class CratePublicationTests(unittest.TestCase):
         packages = [{"name": name, "version": "0.1.0", "publish": None, "dependencies": []}
                     for name in publication.PUBLISH_ORDER]
         packages[0]["dependencies"].append({"name": "registry-primitive", "kind": None})
-        packages[-1]["dependencies"].append({"name": "rmrtd-core", "kind": None, "path": "../core"})
+        facade = next(package for package in packages if package["name"] == "rmrtd")
+        facade["dependencies"] = [
+            {"name": name, "kind": None, "path": f"../{name.removeprefix('rmrtd-')}"}
+            for name in publication.PUBLISH_ORDER if name != facade["name"]
+        ]
         return packages
 
     def test_release_set_and_dependency_order(self) -> None:

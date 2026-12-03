@@ -113,10 +113,11 @@ function withFixture(inspect) {
       mkdirSync(dirname(join(directory, path)), { recursive: true });
       copyFileSync(join(repository, path), join(directory, path));
     }
-    for (const name of ["core", "types", "crypto", "cbor", "proto", "proto-codec"]) {
+    for (const name of ["core", "types", "crypto", "cbor", "proto", "proto-codec", "rmrtd"]) {
+      const packageName = name === "rmrtd" ? name : `rmrtd-${name}`;
       put(directory, `crates/${name}/Cargo.toml`, `${tomlHeader}
 [package]
-name = "rmrtd-${name}"
+name = "${packageName}"
 version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
