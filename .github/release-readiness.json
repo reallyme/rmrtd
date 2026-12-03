@@ -5,5 +5,14 @@
     "code": { "workflow": "rust-ci.yml" },
     "proto": { "workflow": "protobuf-ci.yml" },
     "security": { "workflow": "repository-privacy.yml" }
+  },
+  "release": {
+    "tagPrefix": "rmrtd-v",
+    "crates": {
+      "preflight": "crates-package-preflight.yml",
+      "publish": "crates-release.yml",
+      "artifacts": ["rmrtd-crates-{version}-{sha}"],
+      "tagJob": "finalize"
+    }
   }
 }

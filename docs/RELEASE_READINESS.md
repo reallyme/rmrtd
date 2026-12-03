@@ -30,7 +30,7 @@ configuration must qualify that configuration separately. See the
 [memory model](../SECURITY_MEMORY_MODEL.md#crypto-and-platform-boundaries) for
 the cleanup boundary.
 
-Use Cargo Deny 0.20.2 to check the product and fuzz dependency licenses.
+Use Cargo Deny 0.22.2 to check the product and fuzz dependency licenses.
 
 ```sh
 cargo deny --locked --workspace --all-features --config deny.toml check licenses
@@ -39,8 +39,9 @@ cargo deny --manifest-path fuzz/Cargo.toml --locked --all-features --config fuzz
 
 ## Crates.io release process
 
-Publication is deferred. The crate manifests identify the packages eligible
-for crates.io. CI verifies source changes without uploading packages.
+The crate manifests identify the packages eligible for crates.io. The
+package preflight and release workflows are dispatched manually from `main`.
+Ordinary CI verifies source changes without uploading crates.
 
 Inspect the package contents from a clean candidate checkout. This command
 creates the archives locally and checks their contents against the repository
@@ -59,16 +60,17 @@ verified separately before publication.
 )
 ```
 
-Follow the [ReallyMe COSE release process](https://github.com/reallyme/cose#development-checks)
-when publication is approved.
+The two workflows follow the [ReallyMe COSE release process](https://github.com/reallyme/cose#development-checks).
 
-1. Use a candidate commit with successful required CI. Run package preflight
-   for that source SHA and release version. Verify that each extracted crate
-   builds and archive the exact `.crate` files after the privacy check.
-2. Authorise publication separately and upload the exact archives from the
-   reviewed preflight. Publish `rmrtd-cbor`, `rmrtd-proto`, `rmrtd-types`,
-   `rmrtd-crypto`, `rmrtd-core`, and `rmrtd-proto-codec` in that order. Wait
-   for each dependency to appear in the registry index before uploading a
-   package that depends on it.
-3. Verify all six registry versions before tagging the candidate commit and
-   creating the corresponding GitHub release.
+1. Dispatch [Crates Package Preflight](../.github/workflows/crates-package-preflight.yml)
+   with the release version and full source SHA of the current `main` tip.
+   Preflight requires successful `Required CI` for that SHA, checks the
+   locked dependencies, and builds and inspects all six crate archives.
+2. After reviewing the successful preflight, dispatch [Crates.io Release](../.github/workflows/crates-release.yml)
+   with the same inputs. The release job uses `CARGO_REGISTRY_TOKEN` and
+   compares Cargo's repackaged archives with the reviewed bytes before uploading.
+   It publishes `rmrtd-cbor`, `rmrtd-proto`, `rmrtd-types`, `rmrtd-crypto`,
+   `rmrtd-core`, and `rmrtd-proto-codec` in that order.
+3. Set `finalize_github` when the GitHub release is also approved. The final
+   job creates the `rmrtd-v<version>` tag and GitHub release after all six
+   registry archives match the reviewed bytes.

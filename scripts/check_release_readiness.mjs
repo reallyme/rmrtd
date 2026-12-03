@@ -105,37 +105,11 @@ context.assertWorkflowActionsPinned({
 context.assertNodeWorkflowJobsPinNode({ nodeVersion: "26" });
 
 if (process.env.RELEASE_READINESS_STANDARD_CI_PATHS === "{}") {
-  // The runner supplies coverage for reusable workflows in public repositories.
-  // Check the private and fork caller before supplying its equivalent coverage.
-  const caller = ".github/workflows/private-ci.yml";
-  context.requireTracked(caller);
-  context.assertWorkflowPermissionsPolicy({ path: caller, workflow: { contents: "read" }, jobs: {} });
-  const workflow = context.readPublicWorkflow(caller);
-  const triggers = workflow.block(workflow.fields.get("on"), 2);
-  for (const event of ["push", "pull_request"]) {
-    const fields = workflow.block(triggers.get(event), 4);
-    if (fields.size !== 1 || workflow.value(fields.get("branches")) !== "[main, master]") {
-      context.fail(`RELEASE_READINESS_PRIVATE_CI_COVERAGE_CHANGED: ${event}`);
-    }
-  }
-  const expectedGuard = [
-    "github.repository_owner != 'reallyme' ||",
-    "      toJSON(github.event.repository.private) != 'false' ||",
-    "      (github.event.repository.visibility != null && github.event.repository.visibility != 'public')",
-  ].join("\n");
-  for (const [lane, path] of Object.entries(ciWorkflows)) {
-    const job = workflow.jobs.get(lane);
-    const guard = job?.get("if");
-    if (
-      job?.size !== 2 || workflow.value(job.get("uses")) !== `./${path}` ||
-      guard?.value !== ">-" || workflow.lines.slice(guard.index + 1, guard.end).join("\n").trim() !== expectedGuard
-    ) {
-      context.fail(`RELEASE_READINESS_PRIVATE_CI_COVERAGE_CHANGED: ${lane}`);
-    }
-  }
-  process.env.RELEASE_READINESS_STANDARD_CI_PATHS = JSON.stringify(Object.fromEntries(
-    Object.values(ciWorkflows).map((path) => [path, []]),
-  ));
+  // The runner derives coverage in public CI. A local run checks the same
+  // managed workflow before using its coverage for the reusable jobs.
+  const { assertPublicCi } = await import(new URL("./scripts/public-ci.mjs", coreUrl));
+  const { coverage } = assertPublicCi(context, context.loadTrackedFiles());
+  process.env.RELEASE_READINESS_STANDARD_CI_PATHS = JSON.stringify(Object.fromEntries(coverage));
 }
 
 const protobufWorkflow = ciWorkflows.proto;
@@ -225,7 +199,7 @@ context.assertWorkflowPolicy({
     {
       job: "ci",
       name: "Check production dependencies",
-      run: "cargo install cargo-audit --version 0.22.2 --locked\ncargo audit --deny warnings\ncargo audit --deny warnings --file fuzz/Cargo.lock",
+      run: "cargo audit --deny warnings\ncargo audit --deny warnings --file fuzz/Cargo.lock",
     },
     {
       job: "ci",
@@ -333,6 +307,23 @@ if (policyOnly) {
 } else {
   // Development bindings must never make a production release appear ready.
   context.runCommands([["python3", ["scripts/check_release_dependencies.py"]]]);
-  context.assertCargoMetadataPolicy({ reallyMeLatestStableDependencies: true });
+  const metadata = JSON.parse(context.run("cargo", ["metadata", "--format-version", "1", "--no-deps", "--locked"], {
+    capture: true,
+  }).stdout);
+  const sharedCrates = new Set(["reallyme-codec", "reallyme-crypto", "reallyme-jose", "reallyme-cose"]);
+  const dependencies = new Set(metadata.packages.flatMap(({ dependencies }) =>
+    dependencies.map(({ name }) => name).filter((name) => sharedCrates.has(name))));
+  // Cargo search is ranked and can omit an exact name. Query the registry for
+  // each declared dependency and keep the shared stable-version policy.
+  const { createVersionLookup } = await import(new URL("./scripts/dependency-versions.mjs", coreUrl));
+  const lookup = createVersionLookup(context.run);
+  const latestStableVersions = Object.fromEntries(await Promise.all([...dependencies].map(async (name) => {
+    try {
+      return [name, (await lookup("crate", name)).version];
+    } catch {
+      context.fail(`RELEASE_REGISTRY_VERSION_UNAVAILABLE ${name}`);
+    }
+  })));
+  context.assertCargoMetadataDocument(metadata, { reallyMeLatestStableDependencies: true, latestStableVersions });
   console.log("RELEASE_READINESS_VALID");
 }

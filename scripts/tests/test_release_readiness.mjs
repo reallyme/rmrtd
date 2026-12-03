@@ -67,10 +67,14 @@ function withFixture(inspect) {
       ".githooks/pre-commit",
       ".githooks/pre-push",
       ".github/documentation-policy.json",
-      ".github/workflows/private-ci.yml",
+      ".github/release-readiness.json",
+      ".github/workflows/ci.yml",
+      ".github/workflows/crates-package-preflight.yml",
+      ".github/workflows/crates-release.yml",
       ".github/workflows/rust-ci.yml",
       ".github/workflows/release-readiness.yml",
       ".github/workflows/protobuf-ci.yml",
+      ".github/workflows/repository-privacy.yml",
       "buf.yaml",
       "buf.gen.yaml",
       "conformance/issuance-v1.binpb",
@@ -240,11 +244,11 @@ test("requires the protobuf compatibility and freshness check in CI", () => {
   }, /Check protobuf contract/u);
 });
 
-test("rejects path filters on the private CI caller", () => {
+test("local policy checks reject changes to the standard CI workflow", () => {
   rejectMutation((directory) => {
-    replace(directory, ".github/workflows/private-ci.yml", "  pull_request:\n    branches: [main, master]",
-      "  pull_request:\n    branches: [main, master]\n    paths: [README.md]");
-  }, /RELEASE_READINESS_PRIVATE_CI_COVERAGE_CHANGED/u);
+    replace(directory, ".github/workflows/ci.yml",
+      "uses: ./.github/workflows/protobuf-ci.yml", "uses: ./.github/workflows/rust-ci.yml");
+  }, /differs from the standard CI workflow/u);
 });
 
 test("requires the protobuf record compatibility baseline", () => {
@@ -259,7 +263,7 @@ test("rejects changing the runner revision even with a misleading comment", () =
   rejectMutation((directory) => {
     replace(directory, ".github/workflows/release-readiness.yml",
       "ref: 6586332b039ac6ca9723bc09bfc3003359132a6f",
-      "ref: main # ref: 6586332b039ac6ca9723bc09bfc3003359132a6f");
+      `ref: ${"1".repeat(40)} # ref: 6586332b039ac6ca9723bc09bfc3003359132a6f`);
   }, /RELEASE_READINESS_RUNNER_CHECKOUT_CHANGED/u);
 });
 
