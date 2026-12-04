@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 # Release verification
 
-Use Node.js 26 and the [release checker](https://github.com/reallyme/release-readiness/tree/6586332b039ac6ca9723bc09bfc3003359132a6f)
+Use Node.js 26 and the [release checker](https://github.com/reallyme/release-readiness/tree/79dd0b7bb73eecaa654648434b39d74eb6f150fd)
 pinned in CI. With that revision checked out at `.release-readiness`, run the
 following checks from the repository root.
 

@@ -27,10 +27,10 @@ name = "rmrtd_core"
 
 [dependencies]
 der-core = { package = "der", version = "=0.8.3", default-features = false }
-codec-cbor = { package = "reallyme-codec-cbor", version = "0.4.7" }
+codec-cbor = { package = "reallyme-codec-cbor", version = "^0.4.7" }
 base64 = "0.23.1"
-buffa = { package = "reallyme-buffa", version = "=0.1.3" }
-codec-proto = { package = "reallyme-codec-proto", version = "0.4.7", optional = true }
+buffa = { package = "reallyme-buffa", version = "^0.1.3" }
+codec-proto = { package = "reallyme-codec-proto", version = "^0.4.7", optional = true }
 rmrtd-proto = { version = "0.1.0", path = "../proto" }
 rmrtd-types = { version = "0.1.0", path = "../types" }
 rmrtd-crypto = { version = "0.1.0", path = "../crypto" }

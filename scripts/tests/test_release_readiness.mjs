@@ -263,8 +263,8 @@ test("requires the protobuf record compatibility baseline", () => {
 test("rejects changing the runner revision even with a misleading comment", () => {
   rejectMutation((directory) => {
     replace(directory, ".github/workflows/release-readiness.yml",
-      "ref: 6586332b039ac6ca9723bc09bfc3003359132a6f",
-      `ref: ${"1".repeat(40)} # ref: 6586332b039ac6ca9723bc09bfc3003359132a6f`);
+      "ref: 79dd0b7bb73eecaa654648434b39d74eb6f150fd",
+      `ref: ${"1".repeat(40)} # ref: 79dd0b7bb73eecaa654648434b39d74eb6f150fd`);
   }, /RELEASE_READINESS_RUNNER_CHECKOUT_CHANGED/u);
 });
 

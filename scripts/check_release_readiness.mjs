@@ -22,7 +22,7 @@ if (
 }
 const policyOnly = arguments_[0] === "--policy-only";
 
-context.assertReallyMeReleasePackagePolicy({ version: "0.9.13" });
+context.assertReallyMeReleasePackagePolicy({ version: "0.9.14" });
 for (const path of [
   "LICENSE-APACHE",
   "LICENSE-MIT",
@@ -295,7 +295,7 @@ context.assertWorkflowPolicy({
 // in the actual named step, rather than accepting matching text elsewhere.
 context.requireMatch(
   policyWorkflow,
-  /^      - name: Checkout release-readiness runner\n        uses: actions\/checkout@[0-9a-f]{40}\n        with:\n          repository: reallyme\/release-readiness\n          ref: 6586332b039ac6ca9723bc09bfc3003359132a6f\n          path: \.release-readiness\n          persist-credentials: false$/mu,
+  /^      - name: Checkout release-readiness runner\n        uses: actions\/checkout@[0-9a-f]{40}\n        with:\n          repository: reallyme\/release-readiness\n          ref: 79dd0b7bb73eecaa654648434b39d74eb6f150fd\n          path: \.release-readiness\n          persist-credentials: false$/mu,
   "RELEASE_READINESS_RUNNER_CHECKOUT_CHANGED",
 );
 context.assertContains("rust-toolchain.toml", 'channel = "1.100.1"');
