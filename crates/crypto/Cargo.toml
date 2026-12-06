@@ -21,32 +21,32 @@ include = [
 ]
 
 [dependencies]
-rmrtd-proto = { version = "0.1.0", path = "../proto" }
-shared-crypto = { package = "reallyme-crypto", version = "^0.5.1", default-features = false, features = ["native", "prime-groups"] }
+rmrtd-proto = { version = "^0.1.0", path = "../proto" }
+shared-crypto = { package = "reallyme-crypto", version = "^0.5.3", default-features = false, features = ["native", "prime-groups"] }
 codec = { package = "reallyme-codec", version = "^0.4.7", default-features = false, features = ["der"] }
-der-core = { package = "der", version = "=0.8.3", default-features = false, features = ["oid"] }
-cose = { package = "reallyme-cose", version = "^0.5.1", default-features = false, features = ["native"] }
-crypto-aes256-gcm = { package = "reallyme-crypto-aes256-gcm", version = "^0.5.1", features = ["native"] }
-crypto-csprng = { package = "reallyme-crypto-csprng", version = "^0.5.1" }
-crypto-rsa = { package = "reallyme-crypto-rsa", version = "^0.5.1" }
-crypto-core = { package = "reallyme-crypto-core", version = "^0.5.1" }
-crypto-constant-time = { package = "reallyme-crypto-constant-time", version = "^0.5.1" }
-crypto-sha2-256 = { package = "reallyme-crypto-sha2-256", version = "^0.5.1" }
-aes = { version = "0.9.4", features = ["zeroize"] }
-cipher = "0.5.2"
-cmac = { version = "0.8.0", features = ["zeroize"] }
-des = { version = "0.9.0", features = ["zeroize"] }
-openssl = { version = "0.10.82", features = ["vendored"], optional = true }
-openssl-sys = { version = "0.9.118", optional = true }
-foreign-types = { version = "0.3.2", optional = true }
-pem = "4.0.0"
-serde = "1.0.229"
-sha1 = { version = "0.11.0", features = ["zeroize"] }
-sha2 = { version = "0.11.1", features = ["zeroize"] }
-rmrtd-types = { version = "0.1.0", path = "../types" }
-secrecy = "0.10.3"
-x509-parser = "0.18.1"
-zeroize = { version = "1.9.1", features = ["zeroize_derive"] }
+der-core = { package = "der", version = "^0.8.3", default-features = false, features = ["oid"] }
+cose = { package = "reallyme-cose", version = "^0.5.2", default-features = false, features = ["native"] }
+crypto-aes256-gcm = { package = "reallyme-crypto-aes256-gcm", version = "^0.5.3", features = ["native"] }
+crypto-csprng = { package = "reallyme-crypto-csprng", version = "^0.5.3" }
+crypto-rsa = { package = "reallyme-crypto-rsa", version = "^0.5.3" }
+crypto-core = { package = "reallyme-crypto-core", version = "^0.5.3" }
+crypto-constant-time = { package = "reallyme-crypto-constant-time", version = "^0.5.3" }
+crypto-sha2-256 = { package = "reallyme-crypto-sha2-256", version = "^0.5.3" }
+aes = { version = "^0.9.4", features = ["zeroize"] }
+cipher = "^0.5.2"
+cmac = { version = "^0.8.0", features = ["zeroize"] }
+des = { version = "^0.9.0", features = ["zeroize"] }
+openssl = { version = "^0.10.82", features = ["vendored"], optional = true }
+openssl-sys = { version = "^0.9.118", optional = true }
+foreign-types = { version = "^0.3.2", optional = true }
+pem = "^4.0.0"
+serde = "^1.0.229"
+sha1 = { version = "^0.11.0", features = ["zeroize"] }
+sha2 = { version = "^0.11.3", features = ["zeroize"] }
+rmrtd-types = { version = "^0.1.0", path = "../types" }
+secrecy = "^0.10.3"
+x509-parser = "^0.18.1"
+zeroize = { version = "^1.9.2", features = ["zeroize_derive"] }
 
 [lints]
 workspace = true
@@ -56,9 +56,9 @@ default = []
 host-crypto = ["dep:openssl", "dep:openssl-sys", "dep:foreign-types"]
 
 [dev-dependencies]
-hex = "0.4"
-proptest = "1.12.0"
-serde_json = "1.0.154"
+hex = "^0.4.3"
+proptest = "^1.12.0"
+serde_json = "^1.0.154"
 
 [[test]]
 name = "primitives"

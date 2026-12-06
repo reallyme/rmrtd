@@ -83,7 +83,7 @@ to export Android v1 bindings and interoperability fixtures. Each script checks
 its required tool versions before writing output.
 
 Before changing the schema, run `bash scripts/check_protobuf_contract.sh` with
-Buf 1.75.0 and both ReallyMe Buffa 0.1.3 generators on `PATH`. The check runs
+Buf 1.76.0 and both ReallyMe Buffa 0.1.3 generators on `PATH`. The check runs
 Buf lint and breaking checks against the reviewed v1 descriptors, verifies
 the generated Rust output, and runs the request and validation tests.
 

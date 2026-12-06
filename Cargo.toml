@@ -22,7 +22,7 @@ license = "MIT OR Apache-2.0"
 publish = true
 
 [workspace.dependencies]
-time = { version = "0.3.55", default-features = false }
+time = { version = "^0.3.55", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

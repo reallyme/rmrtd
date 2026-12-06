@@ -133,14 +133,14 @@ impl<'ast> Visit<'ast> for Inspector {
     }
     fn visit_item_impl(&mut self, item: &'ast ItemImpl) {
         if !self.test_context && !self.adapter {
-            self.violation |= item.trait_.as_ref().is_some_and(|(_, path, _)| {
+            self.violation |= item.trait_.as_ref().is_some_and(|(path, _)| {
                 path.segments
                     .last()
                     .is_some_and(|name| self.serde_names.contains(&name.ident.to_string()))
             });
         }
         if !self.test_context {
-            self.violation |= item.trait_.as_ref().is_some_and(|(_, path, _)| {
+            self.violation |= item.trait_.as_ref().is_some_and(|(path, _)| {
                 path.segments
                     .last()
                     .is_some_and(|name| self.message_names.contains(&name.ident.to_string()))
@@ -266,6 +266,7 @@ fn ownership_guard_rejects_parallel_contracts_and_aliases() -> Result<(), CheckE
         "use serde::Serialize as Encode; #[derive(Encode)] struct Record;",
         "#[cfg_attr(feature = \"json\", derive(serde::Deserialize))] struct Record;",
         "impl serde::Serialize for Record {}",
+        "impl !serde::Serialize for Record {}",
         "impl buffa::Message for Record {}",
         "use buffa::Message as WireMessage; impl WireMessage for Record {}",
         "#[derive(prost::Message)] struct Record;",

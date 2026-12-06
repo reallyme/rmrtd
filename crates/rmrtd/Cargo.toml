@@ -13,12 +13,12 @@ license.workspace = true
 include = ["/Cargo.toml", "/src/lib.rs", "/LICENSE-APACHE", "/LICENSE-MIT", "/NOTICE"]
 
 [dependencies]
-rmrtd-cbor = { version = "0.1.0", path = "../cbor", default-features = false }
-rmrtd-core = { version = "0.1.0", path = "../core", default-features = false }
-rmrtd-crypto = { version = "0.1.0", path = "../crypto", default-features = false }
-rmrtd-proto = { version = "0.1.0", path = "../proto", default-features = false }
-rmrtd-proto-codec = { version = "0.1.0", path = "../proto-codec", default-features = false }
-rmrtd-types = { version = "0.1.0", path = "../types", default-features = false }
+rmrtd-cbor = { version = "^0.1.0", path = "../cbor", default-features = false }
+rmrtd-core = { version = "^0.1.0", path = "../core", default-features = false }
+rmrtd-crypto = { version = "^0.1.0", path = "../crypto", default-features = false }
+rmrtd-proto = { version = "^0.1.0", path = "../proto", default-features = false }
+rmrtd-proto-codec = { version = "^0.1.0", path = "../proto-codec", default-features = false }
+rmrtd-types = { version = "^0.1.0", path = "../types", default-features = false }
 
 [features]
 default = []

@@ -248,7 +248,7 @@ decisions remain here.
 
 ## Development
 
-Run the following locked checks from the repository root. Use nextest 0.9.151 for
+Run the following locked checks from the repository root. Use nextest 0.9.152 for
 unit and integration tests, with a separate documentation-test step.
 
 ```sh

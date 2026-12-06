@@ -263,8 +263,8 @@ test("requires the protobuf record compatibility baseline", () => {
 test("rejects changing the runner revision even with a misleading comment", () => {
   rejectMutation((directory) => {
     replace(directory, ".github/workflows/release-readiness.yml",
-      "ref: 79dd0b7bb73eecaa654648434b39d74eb6f150fd",
-      `ref: ${"1".repeat(40)} # ref: 79dd0b7bb73eecaa654648434b39d74eb6f150fd`);
+      "ref: a7af720ced150139e99c8655d160c89c25ee6fdc",
+      `ref: ${"1".repeat(40)} # ref: a7af720ced150139e99c8655d160c89c25ee6fdc`);
   }, /RELEASE_READINESS_RUNNER_CHECKOUT_CHANGED/u);
 });
 
@@ -356,10 +356,12 @@ publish = false
     put(directory, "vectors/development/src/lib.rs", rustHeader);
     const manifest = join(directory, "crates/crypto/Cargo.toml");
     writeFileSync(manifest, readFileSync(manifest, "utf8") +
-      '\n[dependencies]\nunpublished-development-input = { path = "../../vectors/development" }\n');
+      '\n[dependencies]\nunpublished-development-input = { version = "^0.1.0", path = "../../vectors/development" }\n');
     assert.equal(execute(directory, "cargo", ["generate-lockfile", "--offline"]).status, 0);
     assert.equal(execute(directory, "git", ["add", "."]).status, 0);
-    assert.equal(check(directory).status, 0, "POLICY_DIAGNOSTIC_MUST_NOT_CLAIM_DEPENDENCY_VALIDATION");
+    const diagnostic = check(directory);
+    assert.equal(diagnostic.status, 0, diagnostic.stderr);
+    assert.match(diagnostic.stdout, /published dependency gates not run/u);
     const result = check(directory, []);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /RELEASE_DEVELOPMENT_DEPENDENCY/u);

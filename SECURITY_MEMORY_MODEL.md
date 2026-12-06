@@ -142,11 +142,12 @@ points, agreement output and session keys have distinct protected owners. Consum
 states erase their material on success and failure. Key buffers establish their
 final boxed allocation before copying private bytes, so shrinking a vector cannot
 release an uncleared secret allocation. Shared group arithmetic owns private field
-operations and guarded working storage. Crypto 0.5.1 supplements owner cleanup
-with bounded retired-stack cleanup for affected field operations. This does not
-erase live caller frames, heap copies, or process-abort state. Coverage depends
-on the compiler, target, selected features, and optimization profile; qualify
-the deployed build under the [release checks](docs/RELEASE_READINESS.md).
+operations and guarded working storage. The pinned Crypto release supplements
+owner cleanup with bounded retired-stack cleanup for affected field operations.
+Live caller frames, heap copies, and process-abort state remain outside that
+cleanup boundary. Coverage depends on the compiler, target, selected features,
+and optimization profile. Qualify the deployed build under the
+[release checks](docs/RELEASE_READINESS.md).
 
 The transport driver owns any prior secure channel throughout PACE, including the
 last protected response. Failure destroys that channel; successful mutual tokens

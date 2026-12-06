@@ -11,11 +11,11 @@ license = "MIT OR Apache-2.0"
 cargo-fuzz = true
 
 [dependencies]
-zeroize = "1.9.1"
-libfuzzer-sys = "0.4"
+zeroize = "^1.9.2"
+libfuzzer-sys = "^0.4.13"
 rmrtd-core = { path = "../crates/core", features = ["host-crypto"] }
 rmrtd-crypto = { path = "../crates/crypto", features = ["host-crypto"] }
-tempfile = "3.27.0"
+tempfile = "^3.27.0"
 
 [workspace]
 resolver = "3"

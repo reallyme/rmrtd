@@ -21,22 +21,22 @@ include = [
 ]
 
 [dependencies]
-rmrtd-proto = { version = "0.1.0", path = "../proto" }
-crypto-constant-time = { package = "reallyme-crypto-constant-time", version = "^0.5.1" }
-arrayvec = "0.7.8"
-base64 = "0.23.1"
+rmrtd-proto = { version = "^0.1.0", path = "../proto" }
+crypto-constant-time = { package = "reallyme-crypto-constant-time", version = "^0.5.3" }
+arrayvec = "^0.7.9"
+base64 = "^0.23.1"
 time.workspace = true
-sha2 = { version = "0.11.1", features = ["zeroize"] }
-thiserror = "2.0.21"
-zeroize = { version = "1.9.1", features = ["zeroize_derive"] }
-secrecy = "0.10.3"
+sha2 = { version = "^0.11.3", features = ["zeroize"] }
+thiserror = "^2.0.21"
+zeroize = { version = "^1.9.2", features = ["zeroize_derive"] }
+secrecy = "^0.10.3"
 
 [lints]
 workspace = true
 
 [dev-dependencies]
-proc-macro2 = "1.0.107"
-syn = { version = "2.0.119", features = ["full", "visit"] }
+proc-macro2 = "^1.0.107"
+syn = { version = "^3.0.10", features = ["full", "visit"] }
 
 [[test]]
 name = "audit_source"

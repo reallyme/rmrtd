@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 # Release verification
 
-Use Node.js 26 and the [release checker](https://github.com/reallyme/release-readiness/tree/79dd0b7bb73eecaa654648434b39d74eb6f150fd)
+Use Node.js 26 and the [release checker](https://github.com/reallyme/release-readiness/tree/a7af720ced150139e99c8655d160c89c25ee6fdc)
 pinned in CI. With that revision checked out at `.release-readiness`, run the
 following checks from the repository root.
 
@@ -30,7 +30,7 @@ configuration must qualify that configuration separately. See the
 [memory model](../SECURITY_MEMORY_MODEL.md#crypto-and-platform-boundaries) for
 the cleanup boundary.
 
-Use Cargo Deny 0.22.2 to check the product and fuzz dependency licenses.
+Use Cargo Deny 0.22.3 to check the product and fuzz dependency licenses.
 
 ```sh
 cargo deny --locked --workspace --all-features --config deny.toml check licenses
@@ -70,7 +70,8 @@ The two workflows follow the [ReallyMe COSE release process](https://github.com/
 1. Dispatch [Crates Package Preflight](../.github/workflows/crates-package-preflight.yml)
    with the release version and full source SHA of the current `main` tip.
    Preflight requires successful `Required CI` for that SHA, checks the
-   locked dependencies, and builds and inspects all publishable crate archives.
+   locked dependencies, and verifies dependency ranges and privacy on all
+   publishable crate archives.
 2. After reviewing the successful preflight, dispatch [Crates.io Release](../.github/workflows/crates-release.yml)
    with the same inputs. The release job uses `CARGO_REGISTRY_TOKEN` and
    compares Cargo's repackaged archives with the reviewed bytes before uploading.

@@ -11,30 +11,21 @@
       "expires": "2027-01-15"
     },
     {
-      "kind": "requirement",
-      "path": "crates/types/Cargo.toml",
-      "name": "syn",
-      "current": "^2.0.119",
-      "latest": "3.0.10",
-      "reason": "The source audit tests use the Syn 2 AST visitor contract. A major-version migration needs a review of its coverage.",
-      "expires": "2027-01-15"
-    },
-    {
       "kind": "crate",
       "path": "Cargo.lock",
-      "name": "slh-dsa",
-      "current": "0.2.0-rc.5",
-      "latest": "0.1.0",
-      "reason": "ReallyMe Crypto SLH-DSA 0.5.1 requires this exact upstream version. Review the resolved version when that provider updates.",
+      "name": "generic-array",
+      "current": "0.14.7",
+      "latest": "0.14.9",
+      "reason": "crypto-common 0.1.7 pins generic-array to exactly 0.14.7 in the digest 0.10 dependency chain.",
       "expires": "2027-01-15"
     },
     {
       "kind": "crate",
       "path": "fuzz/Cargo.lock",
-      "name": "slh-dsa",
-      "current": "0.2.0-rc.5",
-      "latest": "0.1.0",
-      "reason": "ReallyMe Crypto SLH-DSA 0.5.1 requires this exact upstream version in the fuzz graph too.",
+      "name": "generic-array",
+      "current": "0.14.7",
+      "latest": "0.14.9",
+      "reason": "The fuzz graph shares the digest 0.10 dependency chain in which crypto-common 0.1.7 pins generic-array to exactly 0.14.7.",
       "expires": "2027-01-15"
     }
   ]

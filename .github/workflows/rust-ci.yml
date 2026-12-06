@@ -32,9 +32,9 @@ jobs:
           components: rustfmt, clippy, llvm-tools-preview
 
       - name: Install nextest
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721
         with:
-          tool: nextest@0.9.151
+          tool: nextest@0.9.152
 
       - name: Cache cargo artifacts
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
@@ -57,9 +57,9 @@ jobs:
         run: python3 -m unittest discover -s scripts/tests
 
       - name: Install cargo-deny
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721
         with:
-          tool: cargo-deny@0.22.2
+          tool: cargo-deny@0.22.3
           fallback: none
 
       - name: Check locked dependencies
@@ -72,7 +72,7 @@ jobs:
         run: python3 scripts/check_release_dependencies.py
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721
         with:
           tool: cargo-audit@0.23.0
           fallback: none
@@ -162,9 +162,9 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install nextest
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721
         with:
-          tool: nextest@0.9.151
+          tool: nextest@0.9.152
 
       - name: Cache cargo artifacts
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0

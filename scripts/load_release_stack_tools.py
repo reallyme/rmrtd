@@ -12,8 +12,10 @@ import sys
 import tarfile
 import tempfile
 
-REVISION = "f8c19eccf302b113cd20716ce56a50689b0c40ec"
-ARCHIVE_SHA256 = "74cdde9d7f061e54bb8d1a9cf89dc4e9f0356575905fb49360d11f3a8b79611e"
+CRYPTO_VERSION = "0.5.3"
+# Bind the inspection tools to the revision recorded in the published crates.
+REVISION = "98b94b245ab7e86f6973e3219d7438a160236878"
+ARCHIVE_SHA256 = "3fc49bc9d10929c7a685a00e6e0782a4694b84e4e51b15058028dc11ed79f111"
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 
 class ToolError(Exception):

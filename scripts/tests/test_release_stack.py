@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from load_release_stack_tools import REVISION, ToolError, authenticate_archive, git_environment
+from load_release_stack_tools import CRYPTO_VERSION, REVISION, ToolError, authenticate_archive, git_environment
 import qualify_release_stack as qualification
 
 class ReleaseStackTests(unittest.TestCase):
@@ -21,7 +21,8 @@ class ReleaseStackTests(unittest.TestCase):
             source = root / name
             source.mkdir()
             (source / ".cargo_vcs_info.json").write_text(json.dumps({"git": {"sha1": REVISION}}))
-            packages.append({"id": name, "name": name, "version": "0.5.1" if name.startswith("reallyme") else "0.14.0",
+            version = CRYPTO_VERSION if name.startswith("reallyme") else "0.14.0"
+            packages.append({"id": name, "name": name, "version": version,
                              "manifest_path": str(source / "Cargo.toml")})
             features = []
             if name == "reallyme-crypto":

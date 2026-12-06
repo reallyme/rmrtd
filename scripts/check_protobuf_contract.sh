@@ -4,7 +4,7 @@
 set -euo pipefail
 
 cd -- "$(dirname -- "$0")/.."
-expected_buf=1.75.0
+expected_buf=1.76.0
 expected_buffa=0.1.3
 if [[ $(buf --version) != "$expected_buf" ]] ||
    [[ $(protoc-gen-reallyme-buffa --version) != "protoc-gen-reallyme-buffa $expected_buffa" ]] ||

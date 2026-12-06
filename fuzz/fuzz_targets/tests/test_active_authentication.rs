@@ -41,7 +41,12 @@ fuzz_target!(|data: &[u8]| {
     ) {
         let _ = collect_active_authentication(&key, &nonce, None, &mut Transport(data));
     }
-    let key = AaKey::parse(data, None, AaPolicy::AllowReducedStrengthRsa, &SoftwareAaCrypto);
+    let key = AaKey::parse(
+        data,
+        None,
+        AaPolicy::AllowReducedStrengthRsa,
+        &SoftwareAaCrypto,
+    );
     if let Ok(key) = key
         && let Ok(nonce) = AaNonce::from_slice(&[0; 8])
     {
@@ -74,7 +79,12 @@ fuzz_target!(|data: &[u8]| {
         return;
     };
     if let (Ok(key), Ok(response)) = (
-        AaKey::parse(dg15, None, AaPolicy::AllowReducedStrengthRsa, &SoftwareAaCrypto),
+        AaKey::parse(
+            dg15,
+            None,
+            AaPolicy::AllowReducedStrengthRsa,
+            &SoftwareAaCrypto,
+        ),
         AaResponse::new(nonce, signature),
     ) {
         let _ = key.verify_response(&response, &SoftwareAaCrypto);
