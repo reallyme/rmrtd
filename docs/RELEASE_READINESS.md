@@ -103,6 +103,7 @@ verified separately before publication.
    compares Cargo's repackaged archives with the reviewed bytes before uploading.
    It publishes `rmrtd-cbor`, `rmrtd-proto`, `rmrtd-types`, `rmrtd-crypto`,
    `rmrtd-core`, `rmrtd-proto-codec`, and `rmrtd` in that order.
-3. Set `finalize_github` when the GitHub release is also approved. The final
-   job creates the `rmrtd-v<version>` tag and GitHub release after all
-   registry archives match the reviewed bytes.
+3. `finalize_github` defaults to `true`. The final job creates the
+   `rmrtd-v<version>` tag and GitHub release after all registry archives match
+   the reviewed bytes. Set `finalize_github` to `false` for a crates.io-only
+   release.

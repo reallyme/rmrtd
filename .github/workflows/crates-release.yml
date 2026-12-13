@@ -17,7 +17,7 @@ on:
         type: string
       finalize_github:
         description: Create the release tag and GitHub release after publishing the crates
-        default: false
+        default: true
         type: boolean
 
 permissions:
