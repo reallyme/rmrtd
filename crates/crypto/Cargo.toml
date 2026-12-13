@@ -38,6 +38,7 @@ cmac = { version = "^0.8.0", features = ["zeroize"] }
 des = { version = "^0.9.0", features = ["zeroize"] }
 openssl = { version = "^0.10.82", features = ["vendored"], optional = true }
 openssl-sys = { version = "^0.9.118", optional = true }
+# The X.509 wrappers implement the ForeignTypeRef trait from the 0.3 series.
 foreign-types = { version = "^0.3.2", optional = true }
 pem = "^4.0.0"
 serde = "^1.0.230"
