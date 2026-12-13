@@ -1,0 +1,56 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+// SPDX-License-Identifier: MIT OR Apache-2.0
+syntax = "proto3";
+
+package reallyme.rmrtd.scan.v1;
+
+option java_multiple_files = true;
+
+// A local scan result with shared provider verdicts. No passport identity,
+// document bytes or secrets cross the native verdict channel.
+message PassportScanReport {
+  CheckStatus structure = 1;
+  CheckStatus signature = 2;
+  CheckStatus hashes = 3;
+  CheckStatus issuer = 4;
+  AuthenticationKeyStatus active_authentication_key = 5;
+  AuthenticationKeyStatus chip_authentication_key = 6;
+  ActiveAuthenticationStatus active_authentication = 7;
+  ScanErrorReason error = 8;
+}
+
+enum CheckStatus {
+  CHECK_STATUS_UNSPECIFIED = 0;
+  CHECK_STATUS_VERIFIED = 1;
+  CHECK_STATUS_FAILED = 2;
+  CHECK_STATUS_UNSUPPORTED = 3;
+  CHECK_STATUS_NOT_CONFIGURED = 4;
+}
+
+enum AuthenticationKeyStatus {
+  AUTHENTICATION_KEY_STATUS_UNSPECIFIED = 0;
+  AUTHENTICATION_KEY_STATUS_ABSENT = 1;
+  AUTHENTICATION_KEY_STATUS_ADVERTISED_UNREAD = 2;
+  AUTHENTICATION_KEY_STATUS_PRESENT_HASH_VERIFIED = 3;
+  AUTHENTICATION_KEY_STATUS_INVALID = 4;
+}
+
+enum ActiveAuthenticationStatus {
+  ACTIVE_AUTHENTICATION_STATUS_UNSPECIFIED = 0;
+  ACTIVE_AUTHENTICATION_STATUS_VERIFIED = 1;
+  ACTIVE_AUTHENTICATION_STATUS_FAILED = 2;
+  ACTIVE_AUTHENTICATION_STATUS_UNSUPPORTED = 3;
+  ACTIVE_AUTHENTICATION_STATUS_VERIFIER_UNAVAILABLE = 4;
+  ACTIVE_AUTHENTICATION_STATUS_TRUST_UNAVAILABLE = 5;
+  ACTIVE_AUTHENTICATION_STATUS_EXPIRED = 6;
+  ACTIVE_AUTHENTICATION_STATUS_UNSUPPORTED_ALGORITHM = 7;
+}
+
+enum ScanErrorReason {
+  SCAN_ERROR_REASON_UNSPECIFIED = 0;
+  SCAN_ERROR_REASON_INPUT_BOUNDS = 1;
+  SCAN_ERROR_REASON_INVALID_EVIDENCE = 2;
+  SCAN_ERROR_REASON_INTEGRITY_FAILURE = 3;
+  SCAN_ERROR_REASON_ISSUER_TRUST = 4;
+  SCAN_ERROR_REASON_INTERNAL_FAILURE = 5;
+}

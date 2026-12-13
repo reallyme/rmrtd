@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "BlueOak-1.0.0",
+    "Unicode-3.0",
+]
+confidence-threshold = 0.8
+
+[[licenses.exceptions]]
+# The bundled LLVM libFuzzer code carries NCSA in this fuzz-only dependency.
+name = "libfuzzer-sys"
+version = "=0.4.13"
+allow = ["NCSA"]

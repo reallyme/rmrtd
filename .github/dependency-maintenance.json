@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "exceptions": [
+    {
+      "kind": "requirement",
+      "path": "crates/crypto/Cargo.toml",
+      "name": "foreign-types",
+      "current": "^0.3.2",
+      "latest": "0.5.0",
+      "reason": "The OpenSSL context implements the foreign-types 0.3 trait used by the explicit EC verification adapter.",
+      "expires": "2027-01-15"
+    },
+    {
+      "kind": "crate",
+      "path": "Cargo.lock",
+      "name": "generic-array",
+      "current": "0.14.7",
+      "latest": "0.14.9",
+      "reason": "crypto-common 0.1.7 pins generic-array to exactly 0.14.7 in the digest 0.10 dependency chain.",
+      "expires": "2027-01-15"
+    },
+    {
+      "kind": "crate",
+      "path": "fuzz/Cargo.lock",
+      "name": "generic-array",
+      "current": "0.14.7",
+      "latest": "0.14.9",
+      "reason": "The fuzz graph shares the digest 0.10 dependency chain in which crypto-common 0.1.7 pins generic-array to exactly 0.14.7.",
+      "expires": "2027-01-15"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: Rust CI
+
+on:
+  workflow_call:
+    outputs:
+      verified_sha:
+        value: ${{ jobs.verified.outputs.verified_sha }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_BUILD_JOBS: "2"
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy, llvm-tools-preview
+
+      - name: Install nextest
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        with:
+          tool: nextest@0.9.152
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: scripts/requirements-fixtures.txt
+
+      - name: Install fixture dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r scripts/requirements-fixtures.txt
+
+      - name: Validate product tooling
+        run: python3 -m unittest discover -s scripts/tests
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        with:
+          tool: cargo-deny@0.22.3
+          fallback: none
+
+      - name: Check locked dependencies
+        run: cargo +1.100.1 deny --locked --workspace --all-features --config deny.toml check advisories licenses sources
+
+      - name: Check fuzz dependency licenses
+        run: cargo +1.100.1 deny --manifest-path fuzz/Cargo.toml --locked --all-features --config fuzz/deny.toml check licenses
+
+      - name: Verify published dependency sources
+        run: python3 scripts/check_release_dependencies.py
+
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        with:
+          tool: cargo-audit@0.23.0
+          fallback: none
+
+      - name: Check production dependencies
+        run: |
+          cargo audit --deny warnings
+          cargo audit --deny warnings --file fuzz/Cargo.lock
+
+      - name: Check warnings and fuzz targets
+        run: |
+          RUSTFLAGS=-Dwarnings cargo check --workspace --all-features --locked
+          cargo check --manifest-path fuzz/Cargo.toml --bins --locked
+
+      - name: Verify portable crypto boundary
+        run: |
+          python3 scripts/check_crypto_boundary.py
+          cargo check -p rmrtd-core --no-default-features --locked
+          cargo nextest run -p rmrtd-core --no-default-features --locked --test-threads 4
+          cargo nextest run -p rmrtd-crypto --no-default-features --locked --test-threads 4
+
+      - name: Lint (clippy)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+      - name: Run tests
+        run: cargo nextest run --workspace --all-features --locked --test-threads 4
+
+      - name: Test on the release toolchain
+        run: cargo +1.100.1 test --locked --workspace --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Run documentation and compile-fail tests
+        run: cargo test --workspace --all-features --doc --locked
+
+      - name: Run portable documentation and compile-fail tests
+        run: cargo test -p rmrtd-core -p rmrtd --no-default-features --doc --locked
+
+      - name: Test rmrtd at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Test rmrtd-core at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd-core --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Test rmrtd-types at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd-types --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Test rmrtd-crypto at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd-crypto --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Test rmrtd-cbor at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd-cbor --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Test rmrtd-proto at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd-proto --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+      - name: Test rmrtd-proto-codec at MSRV
+        run: cargo +1.100.1 test --locked --package rmrtd-proto-codec --all-features
+        env:
+          RUST_TEST_THREADS: "4"
+
+  interop-drift-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.1
+
+      - name: Install nextest
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        with:
+          tool: nextest@0.9.152
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+
+      - name: Truststore loader contract tests
+        run: cargo nextest run -p rmrtd-core --features host-crypto --test truststore_loader_interop_tests --locked --test-threads 1
+
+      - name: Truststore malformed-input property tests
+        run: cargo nextest run -p rmrtd-core --features host-crypto --test truststore_property_tests --locked --test-threads 1
+
+  stack-cleanup:
+    name: Release field cleanup (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+          - target: aarch64-unknown-linux-gnu
+            runner: ubuntu-24.04-arm
+          - target: aarch64-apple-darwin
+            runner: macos-latest
+          - target: x86_64-apple-darwin
+            runner: macos-15-intel
+          - target: aarch64-apple-ios
+            runner: macos-latest
+          - target: aarch64-apple-ios-sim
+            runner: macos-latest
+          - target: x86_64-apple-ios
+            runner: macos-15-intel
+          - target: aarch64-linux-android
+            runner: ubuntu-24.04
+          - target: x86_64-linux-android
+            runner: ubuntu-24.04
+          - target: wasm32-unknown-unknown
+            runner: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install compiler and inspection tools
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.1
+          targets: ${{ matrix.target }}
+          components: llvm-tools-preview
+      - name: Fetch pinned dependencies
+        run: cargo fetch --locked
+      - name: Qualify consumer graph and release profile
+        env:
+          CARGO_BUILD_TARGET: ${{ matrix.target }}
+        run: python3 scripts/check_release_dependencies.py
+
+  verified:
+    needs: [ci, interop-drift-gate, stack-cleanup]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      verified_sha: ${{ steps.verified.outputs.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Record verified source
+        id: verified
+        shell: bash
+        run: |
+          sha=$(git rev-parse --verify HEAD)
+          test "$sha" = "$GITHUB_SHA"
+          printf 'sha=%s\n' "$sha" >>"$GITHUB_OUTPUT"

@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "rmrtd"
+version.workspace = true
+description.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["epassport", "icao-9303", "pace", "bac", "nfc"]
+publish.workspace = true
+license.workspace = true
+include = ["/Cargo.toml", "/src/lib.rs", "/LICENSE-APACHE", "/LICENSE-MIT", "/NOTICE"]
+
+[dependencies]
+rmrtd-cbor = { version = "^0.1.1", path = "../cbor", default-features = false }
+rmrtd-core = { version = "^0.1.1", path = "../core", default-features = false }
+rmrtd-crypto = { version = "^0.1.1", path = "../crypto", default-features = false }
+rmrtd-proto = { version = "^0.1.1", path = "../proto", default-features = false }
+rmrtd-proto-codec = { version = "^0.1.1", path = "../proto-codec", default-features = false }
+rmrtd-types = { version = "^0.1.1", path = "../types", default-features = false }
+
+[features]
+default = []
+host-crypto = ["rmrtd-core/host-crypto", "rmrtd-crypto/host-crypto", "rmrtd-proto-codec/host-crypto"]
+
+[lints]
+workspace = true

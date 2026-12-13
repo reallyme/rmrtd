@@ -1,0 +1,10 @@
+{
+  "cases.json": "1b40f0dbd941da438b8176e0547dee574da37d7ed5f2a1e8537af4812e91aa15",
+  "csca.der": "291f714f59c987e81dfdc413d079038cc717a40f0791d8a1049426ee332d5620",
+  "sod_rsa.der": "1f4f18e7d50f7ffc1ed4a64fb9113c061b2ece27d67e2e353774491ecac2d214",
+  "sod_ec.der": "dd5a67b49607901154f34acb12c00f11507e989ea38fd0f8cde8ae65dcfbb1fe",
+  "rsa_2048_dg15.der": "64b189befae652cf491c4af3c4c09c49ab4b1f561c1528e8ea0a3e9eedc5061d",
+  "protected.json": "97c1f036a6d6e5abb5dac88221b28c91a17ad9130344654118fa4be82f28dbdd",
+  "icao_appendix_f.json": "bb4de8ee71eb4ad0627019cc662eb0bf701bf787fda9dbd2ec98747a7d7301a8",
+  "ecdsa_edges.json": "f4ced16b4d54d387a531d1a11e6985e27776b3da7f29c68cca62cf9cea2bb278"
+}

@@ -1,0 +1,15 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+// SPDX-License-Identifier: MIT OR Apache-2.0
+syntax = "proto3";
+
+package reallyme.rmrtd.codec.v1;
+
+// Shared application-encoding failures never contain input or dependency text.
+enum IssuanceCodecErrorReason {
+  ISSUANCE_CODEC_ERROR_REASON_UNSPECIFIED = 0;
+  reserved 1;
+  reserved "ISSUANCE_CODEC_ERROR_REASON_INVALID_LEGACY_ENCODING";
+  ISSUANCE_CODEC_ERROR_REASON_MISSING_EVIDENCE = 2;
+  ISSUANCE_CODEC_ERROR_REASON_RESOURCE_LIMIT = 3;
+  ISSUANCE_CODEC_ERROR_REASON_ENCODE_FAILED = 4;
+}

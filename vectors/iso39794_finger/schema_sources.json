@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "file": "iso_finger.asn",
+      "url": "https://standards.iso.org/iso-iec/39794/-4/ed-1/en/iso-iec-39794-4-ed-1-v1.asn",
+      "sha256": "d71cd92cda627efdf2112392c057fb142f2ba59a7cb58a94f280d479c86dc3df"
+    },
+    {
+      "file": "iso_finger_amended.asn",
+      "url": "https://standards.iso.org/iso-iec/39794/-4/ed-1/en/amd/1/iso-iec-39794-4-ed-1-v2.asn",
+      "sha256": "31807d9aeeeb10263a93b21fa104de58fcf47a4c3781e9d49662c55398d4c1f0"
+    }
+  ]
+}

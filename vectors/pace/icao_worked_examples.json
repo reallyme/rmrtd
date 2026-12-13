@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "data_class": "public_standard_worked_examples",
+  "source": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p11_cons_en.pdf",
+  "source_sha256": "953bd8998c254f14617675f7d138301afda65d55107f8e751baf50d7e9a3db86",
+  "apdu_construction": "G/I published APDUs; H APDUs constructed from displayed values and section 4.4. G.2 status is supplied by its response table. H.2 private scalar is reduced modulo the published subgroup order for canonical injection.",
+  "cases": [
+    {
+      "id": "icao_g1",
+      "source_section": "G.1",
+      "domain": 13,
+      "oid": "04007f00070202040202",
+      "password_kind": "mrz",
+      "password_fields": [
+        "T22000129",
+        "640812",
+        "101031"
+      ],
+      "static_key": "89ded1b26624ec1e634c1989302849dd",
+      "entropy": [
+        "7f4ef07b9ea82fd78ad689b38d0bc78cf21f249d953bc46f4c6e19259c010f99",
+        "a73fb703ac1436a18e0cfa5abb3f7bec7a070e7a6788486bee230c4a22762595"
+      ],
+      "commands": [
+        "0022c1a40f800a04007f00070202040202830101",
+        "10860000027c0000",
+        "10860000457c438141047acf3efc982ec45565a4b155129efbc74650dcbfa6362d896fc70262e0c2cc5e544552dcb6725218799115b55c9baa6d9f6bc3a9618e70c25af71777a9c4922d00",
+        "10860000457c438341042db7a64c0355044ec9df190514c625cba2cea48754887122f3a5ef0d5edd301c3556f3b3b186df10b857b58f6a7eb80f20ba5dc7be1d43d9bf850149fbb3646200",
+        "008600000c7c0a8508c2b0bd78d94ba86600"
+      ],
+      "responses": [
+        "9000",
+        "7c12801095a3a016522ee98d01e76cb6b98b42c39000",
+        "7c43824104824fba91c9cbe26bef53a0ebe7342a3bf178cea9f45de0b70aa601651fba3f5730d8c879aaa9c9f73991e61b58f4d52eb87a0a0c709a49dc63719363ccd13c549000",
+        "7c438441049e880f842905b8b3181f7af7caa9f0efb743847f44a306d2d28c1d9ec65df6db7764b22277a2eddc3c265a9f018f9cb852e111b768b326904b59a0193776f0949000",
+        "7c0a86083abb9674bce93c089000"
+      ],
+      "encryption_key": "f5f0e35c0d7161ee6724ee513a0d9a7f",
+      "authentication_key": "fe251c7858b356b24514b3bd5f4297d1",
+      "static_chip_key_info": null
+    },
+    {
+      "id": "icao_g2",
+      "source_section": "G.2",
+      "domain": 0,
+      "oid": "04007f00070202040102",
+      "password_kind": "mrz",
+      "password_fields": [
+        "T22000129",
+        "640812",
+        "101031"
+      ],
+      "static_key": "89ded1b26624ec1e634c1989302849dd",
+      "entropy": [
+        "5265030f751f4ad18b08ac565fc7ac952e41618d",
+        "89ccd99b0e8d3b1f11e1296dca68ec53411cf2ca"
+      ],
+      "commands": [
+        "0022c1a40f800a04007f00070202040102830101",
+        "10860000027c0000",
+        "10860000867c818381818023fb3749ea030d2a25b278d2a562047ade3f01b74f17a15402cb7352ca7d2b3eb71c343db13d1debce9a3666dbcfc920b49174a602cb47965caa73dc702489a44d41db914de9613dc5e98c94160551c0df86274b9359bc0490d01b03ad54022dcb4f57fad6322497d7a1e28d46710f461afe710fbbbc5f8ba166f4311975ec6c00",
+        "10860000867c8183838180907d89e2d425a178aa81af4a7774ec8e388c115cae67031e85eece520bd911551b9ae4d04369f29a02626c86fbc6747cc7bc352645b6161a2a42d44eda80a08fa8d61b76d3a154ad8a5a51786b0bc07147057871a922212c5f67f43173172236b7747d1671e6d692a3c7d40a0c3c5ce397545d015c175eb5130551edbc2ee5d400",
+        "008600000c7c0a8508b46dd9bd4d98381f00"
+      ],
+      "responses": [
+        "9000",
+        "7c128010854d8df5827fa6852d1a4fa701cdddca9000",
+        "7c818382818078879f57225aa8080d52ed0fc890a4b25336f699aa89a2d3a189654af70729e623ea5738b26381e4da19e004706face7b235c2dbf2f38748312f3c98c2dd4882a41947b324aa1259ac22579db93f7085655af30889dbb845d9e6783fe42c9f2449400306254c8ae8ee9dd812a804c0b66e8cafc14f84d8258950a91b44126ee69000",
+        "7c8183848180075693d9ae941877573e634b6e644f8e60af17a0076b8b123d9201074d36152bd8b3a213f53820c42adc79ab5d0aeec3aefb91394da476bd97b9b14d0a65c1fc71a0e019cb08af55e1f729005fba7e3fa5dc41899238a250767a6d46db974064386cd456743585f8e5d90cc8b4004b1f6d866c79ce0584e49687ff61bc29aea19000",
+        "7c1b8608917f37b5c0e6d8d1870f4445544553544356434130303030339000"
+      ],
+      "encryption_key": "2f7f46adcc9e7e521b45d192fafa9126",
+      "authentication_key": "805a1d27d45a5116f73c54469462b7d8",
+      "static_chip_key_info": null
+    },
+    {
+      "id": "icao_i1",
+      "source_section": "I.1",
+      "domain": 13,
+      "oid": "04007f00070202040602",
+      "password_kind": "mrz",
+      "password_fields": [
+        "C11T002JM",
+        "960812",
+        "231031"
+      ],
+      "static_key": "4e6f6fbf7be748b932c7b74161bba9df",
+      "entropy": [
+        "5d8bb87bd74d985a4b7d4325b9f7b976fe835122773400798914aa22738135cc",
+        "76ecfdaa9841c323a3f5fc5e88b88db3eff7e35ebf57a7e6946cb630006c2120"
+      ],
+      "commands": [
+        "0022c1a40f800a04007f00070202040602830101",
+        "10860000027c0000",
+        "10860000457c438141047f1d410adb7ddb3b84bf1030800981a9105d7457b4a3ade002384f3086c67ede1ab889104a27db6d842b019020fbf3ceacb0dc627f7bdcac29969e19d0e553c100",
+        "10860000457c43834104446c934084d9dab863944f219520076c29ee3f7ae6722b11ff319ec1c7728f955483400bff60bf0c5929270009277dc2a515e12575010ad9ba916cf1bf86fefc00",
+        "008600000c7c0a8508e86bd06018a1cd3b00"
+      ],
+      "responses": [
+        "9000",
+        "7c128010cb60e8e0d85b76a9bd304747c2ad42e29000",
+        "7c43824104a234236aa9b9621e8efb73b5245c0e09d2576e5277183c1208bdd55280cae8b304f365713a356e65a451e165ecc9ac0ac46e3771342c8fe5aedd092685338e239000",
+        "7c4384410402ad566f3c6ec7f9324509ad50a51fa52030782a4968fcfedf737daea993333111c3b9b4c2287789bd137e7f8aa882e2a3c633ccd6ecc2c63c57ad401a09c2e19000",
+        "7c3c86088596cf055c67c1a38a301eea964daae372ac990e3efde6333353bfc89a6704d93da8798cf77f5b7a54bd10cba372b42be0b9b5f28aa8de2f4f929000"
+      ],
+      "encryption_key": "0a9da4db03bdde39fc5202bc44b2e89e",
+      "authentication_key": "4b1c06491ed5140ca2b537d344c6c0b1",
+      "static_chip_key_info": "3062060904007f0007020201023052300c060704007f0007010202010d034200041872709494399e7470a6431be25e83eee24fea568c2ed28db48e05db3a610dc884d256a40e35efcb59bf6753d3a489d28c7a4d973c2da138a6e7a4a08f68e16f02010d"
+    },
+    {
+      "id": "icao_h1",
+      "source_section": "H.1",
+      "domain": 13,
+      "oid": "04007f00070202040402",
+      "password_kind": "derived",
+      "password_fields": [],
+      "static_key": "591468cda83d65219cccb8560233600f",
+      "entropy": [
+        "5dd4cbfc96f5453b130d890a1cdbae32",
+        "a73fb703ac1436a18e0cfa5abb3f7bec7a070e7a6788486bee230c4a22762595"
+      ],
+      "published_agreement_scalar": "a73fb703ac1436a18e0cfa5abb3f7bec7a070e7a6788486bee230c4a22762595",
+      "commands": [
+        "0022c1a40f800a04007f00070202040402830101",
+        "10860000027c0000",
+        "10860000147c1281105dd4cbfc96f5453b130d890a1cdbae3200",
+        "10860000457c4383410489cba23ffe96aa18d824627c3e934e54a9fd0b87a95d1471dc1c0abfdcd640d46755de9b7b778280b6bebd57439adfeb0e21fd4ed6df42578c13418a59b34c3700",
+        "008600000c7c0a8508450f02b86f6a090900"
+      ],
+      "responses": [
+        "9000",
+        "7c128010143dc40c08c8e891fbed7dedb92b64ad9000",
+        "7c0282009000",
+        "7c4384410467f78e5f7f7686082b293e8d087e056916d0f74bc01a5f8957d0de45691e51e8932b69a962b52a0985ad2c0a271ee6a13a8adddcd1a3a994b9ded257f4d227539000",
+        "7c0a860875d4d96e8d5b03089000"
+      ],
+      "encryption_key": "0d3feb33251a6370893d62ae8daaf51b",
+      "authentication_key": "b01e89e3d9e8719e586b50b4a7506e0b",
+      "static_chip_key_info": null
+    },
+    {
+      "id": "icao_h2",
+      "source_section": "H.2",
+      "domain": 0,
+      "oid": "04007f00070202040302",
+      "password_kind": "derived",
+      "password_fields": [],
+      "static_key": "591468cda83d65219cccb8560233600f",
+      "entropy": [
+        "b3a6db3c870c3e99245e0d1c06b747de",
+        "89ccd99b0e8d3b1f11e1296dca68ec53411cf2ca"
+      ],
+      "published_agreement_scalar": "4bd0e54740f9a028e6a515bfdaf967848c4f5f5fff65aa0915947ffd1a0df2fa6981271bc905f3551457b7e03ac3b8066de4aa406c1171fb43dd939c4ba16175103ba3dee16419aa248118f90cc36a3d6f4c373652e0c3cce7f0f1d0c5425b3600f0f0d6a67f004c8bba33f2b4733c7252445c1dfc4f1107203f71d2efb28161",
+      "commands": [
+        "0022c1a40f800a04007f00070202040302830101",
+        "10860000027c0000",
+        "10860000147c128110b3a6db3c870c3e99245e0d1c06b747de00",
+        "10860000867c81838381800f0cc62945a8029251fb7ef3c094e12ec68e4ef07f27cb9d9cd04c5c4250fae0e4f8a951557e929aeb48e5c6dd47f2f5cd7c351a9bd2cd722c07ede166770f08ffcb370262cf308dd7b07f2e0da9caaa1492344c852906919538c98a4ba4187e76ce9d87832386d319ce2e043c3343aeae6edba1a9894dc5094d22f7fe1351d500",
+        "008600000c7c0a850855d61977cbf5307e00"
+      ],
+      "responses": [
+        "9000",
+        "7c1280109abb8864ca0ff1551e620d1ef4e135109000",
+        "7c0282009000",
+        "7c8183848180928d9a0f9dba450f13fc859c6f290d1d36e42431138a4378500beb4e0401854cff111f71cb6dc1d0335807a11388cc8eaa87b07907aad9fba6b169af6d8c26af8dddc39adc3ad2e3ff882b84d23e9768e95a80e4746fb07a9767679fe92133b4d379935c771bd7fbed6c7bb4b1708b275ea75679524cdc9c6a91370cc662a2f39000",
+        "7c0a8608c2f04230187e15259000"
+      ],
+      "encryption_key": "01afc10cf87be36d8179e87370171f07",
+      "authentication_key": "23f0fbd05fd6c7b8b88f4c8309669061",
+      "static_chip_key_info": null
+    }
+  ]
+}

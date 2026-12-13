@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+# SPDX-License-Identifier: MIT OR Apache-2.0
+schema_version: 1
+document_signers { subject_key_identifier_hex: "F65922C1E8ED3D7F5CD286EC3D5401765D7A8FF8" paths { relative_path: "dsc/by_ski/F65922C1E8ED3D7F5CD286EC3D5401765D7A8FF8.pem" } }
+revocation_lists { issuer_sha256_hex: "5FBEC4B5729F4B3BBA75B099A14A0CD6B4F173AAE03596A957D84187A8EAD509" path: "crl/by_issuer/5FBEC4B5729F4B3BBA75B099A14A0CD6B4F173AAE03596A957D84187A8EAD509.pem" }
+revoked_serials { issuer_sha256_hex: "5FBEC4B5729F4B3BBA75B099A14A0CD6B4F173AAE03596A957D84187A8EAD509" }
