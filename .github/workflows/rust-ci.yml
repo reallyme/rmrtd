@@ -32,7 +32,7 @@ jobs:
           components: rustfmt, clippy, llvm-tools-preview
 
       - name: Install nextest
-        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c
         with:
           tool: nextest@0.9.152
 
@@ -57,7 +57,7 @@ jobs:
         run: python3 -m unittest discover -s scripts/tests
 
       - name: Install cargo-deny
-        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c
         with:
           tool: cargo-deny@0.22.3
           fallback: none
@@ -72,7 +72,7 @@ jobs:
         run: python3 scripts/check_release_dependencies.py
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c
         with:
           tool: cargo-audit@0.23.0
           fallback: none
@@ -162,7 +162,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install nextest
-        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c
         with:
           tool: nextest@0.9.152
 
